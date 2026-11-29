@@ -7,95 +7,135 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Hesabım · ARC</title>
 <link rel="icon" href="../arc.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Onest:ital,wght@0,400;0,500;0,600;0,700;1,700&family=JetBrains+Mono:wght@600&display=swap">
 <link rel="stylesheet" href="hesap.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@600&display=swap">
-<style>
-  main { padding: 32px 0 64px; }
-  .profil { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; margin: 6px 0 24px; }
-  .avatar { position: relative; width: 112px; height: 112px; flex: none; }
-  .avatar img.foto, .avatar .bas-harf { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; border: 2px solid var(--line); background: var(--deep-2); }
-  .avatar .bas-harf { display: grid; place-items: center; font: 800 40px/1 var(--display); color: var(--lilac); }
-  /* SYBV rozeti: profil fotoğrafının sağ alt köşesi */
-  .avatar img.rozet { position: absolute; right: -6px; bottom: -6px; width: 42px; height: auto; filter: drop-shadow(0 4px 10px rgb(0 0 0 / .6)); }
-  .profil h1 { font-size: clamp(24px, 4vw, 34px); margin: 4px 0 6px; }
-  .rozet-acik { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--mute); }
-  .rozet-acik img { width: 18px; }
-  .izgara { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-  .yontem { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
-  .yontem:first-of-type { border-top: 0; }
-  .yontem b { display: block; } .yontem span { color: var(--mute); font-size: 14px; }
-  .yontem .btn { margin-left: auto; }
-  .bant { padding: 12px 14px; border-radius: 12px; margin-bottom: 16px; border: 1px solid var(--line); background: var(--deep-2); }
-  .bant.uyari { border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); }
-  .bant.ok { border-color: color-mix(in srgb, var(--ok) 45%, var(--line)); }
-  .adimlar { margin: 10px 0 14px; padding-left: 20px; color: var(--mute); font-size: 14.5px; display: grid; gap: 6px; }
-  .adimlar b { color: var(--text); }
-  .kazanc { display: grid; gap: 8px; margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--violet) 10%, var(--deep-2)); border: 1px solid color-mix(in srgb, var(--violet) 35%, var(--line)); font-size: 14.5px; }
-  .kazanc b { color: var(--lilac); }
-  input#discord { font-family: var(--mono); letter-spacing: .04em; }
-</style>
+<link rel="stylesheet" href="hesabim.css">
 </head>
 <body>
-<nav class="ust"><div class="wrap">
-  <a class="brand" href="https://arcappss.com.tr/"><img src="../arc.png" alt="">ARC <small>HESAP</small></a>
-  <div class="nav-sag"><a class="btn btn-ghost btn-k" href="https://arcappss.com.tr/">Siteye dön</a><button class="btn btn-ghost btn-k" id="cikis">Çıkış yap</button></div>
-</div></nav>
-<main class="wrap">
-  <div id="bantlar"></div>
-  <section class="profil">
-    <div class="avatar" id="avatar"><img class="rozet" src="../sybv-rozet.webp" alt="SYBV rozeti" title="SYBV · Sen Yokken Biz Vardık"></div>
-    <div>
-      <span class="eyebrow">Hesabım</span>
-      <h1 id="merhaba">Hesabım</h1>
-      <span class="rozet-acik"><img src="../sybv-rozet.webp" alt="">SYBV · <i>Sen Yokken Biz Vardık</i> rozeti hesabında</span>
-      <div class="satir" style="margin-top:12px">
-        <label class="btn btn-ghost btn-k" for="foto">Profil fotoğrafı yükle</label>
-        <input id="foto" type="file" accept="image/png,image/jpeg,image/webp" hidden>
-      </div>
-      <p class="mesaj" id="foto-mesaj"></p>
+<header class="ust-cubuk">
+  <a class="logo" href="../" aria-label="ARC ana sayfa">ARC<i></i></a>
+  <span class="ayir" aria-hidden="true"></span>
+  <span class="sayfa-adi">Hesabım</span>
+  <div class="menu-kap">
+    <button id="menu-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" aria-label="Hesap menüsü">
+      <span class="av" id="mini-avatar" aria-hidden="true"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="menu" id="menu" role="menu" hidden>
+      <div class="ad-satir" id="menu-ad"></div>
+      <a role="menuitem" href="../">Siteye dön</a>
+      <button role="menuitem" id="cikis">Çıkış yap</button>
     </div>
-  </section>
-
-  <div class="izgara">
-    <section class="kart">
-      <h2>Discord ID <span class="mute" style="font:500 13px var(--body)">(isteğe bağlı)</span></h2>
-      <div class="kazanc">
-        <div>Discord ID'ni eklersen sunucumuzda sana <b>SYBV</b> rolü verilir: <i>Sen Yokken Biz Vardık</i>. İlk gelenleri tanıyan, adının yanında görünen bir ayrıcalık rolüdür.</div>
-        <div>Rol, bot tarafından birkaç dakika içinde otomatik verilir. Önce <a href="https://discord.gg/n9tyDcqwbA" id="discord-davet" target="_blank" rel="noopener">Discord sunucumuza katıl</a>.</div>
-      </div>
-      <div class="alan"><label for="discord">Discord kullanıcı ID'n (17-20 haneli sayı)</label><input id="discord" type="text" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="örn. 123456789012345678"></div>
-      <div class="satir"><button class="btn btn-main btn-k" id="discord-kaydet">Kaydet</button><button class="btn btn-ghost btn-k" id="discord-sil">Kaldır</button></div>
-      <p class="mesaj" id="discord-mesaj"></p>
-      <details>
-        <summary class="mute" style="cursor:pointer;font-size:14px">Discord ID'mi nasıl kopyalarım?</summary>
-        <ol class="adimlar">
-          <li>Discord'da sol alttaki <b>dişli (Kullanıcı Ayarları)</b> simgesine tıkla.</li>
-          <li><b>Gelişmiş</b> bölümünü aç ve <b>Geliştirici Modu</b>'nu aç.</li>
-          <li>Ayarları kapat, sol alttaki <b>kendi profil fotoğrafına</b> tıkla (telefonda: profilin → sağ üstteki üç nokta).</li>
-          <li><b>Kullanıcı ID'sini Kopyala</b>'ya bas ve buraya yapıştır. Kullanıcı adın (ör. oguz) değil, uzun sayı olmalı.</li>
-        </ol>
-      </details>
-      <p class="mute" style="font-size:13.5px;margin:10px 0 0" id="rol-durum"></p>
-    </section>
-
-    <section class="kart">
-      <h2>Hesap bilgileri</h2>
-      <div class="alan"><label for="ad">Görünen ad</label><input id="ad" type="text" maxlength="40"></div>
-      <p style="margin:0 0 12px"><span class="mute">E-posta:</span> <b id="eposta"></b></p>
-      <p style="margin:0 0 12px"><span class="mute">Giriş yöntemi:</span> <b id="yontem"></b></p>
-      <div class="satir"><button class="btn btn-main btn-k" id="ad-kaydet">Adı kaydet</button></div>
-      <p class="mesaj" id="hesap-mesaj"></p>
-    </section>
-
-    <section class="kart" id="sifre-kart">
-      <h2>Şifre</h2>
-      <p class="mute" style="margin:0 0 10px;font-size:14px" id="sifre-acik">Yeni bir şifre belirle. Google ile açtıysan bu şifreyle e-postandan da giriş yapabilirsin.</p>
-      <div class="alan"><label for="yeni-sifre">Yeni şifre (en az 8 karakter)</label><input id="yeni-sifre" type="password" autocomplete="new-password" minlength="8"></div>
-      <button class="btn btn-main btn-k" id="sifre-kaydet">Şifreyi kaydet</button>
-      <p class="mesaj" id="sifre-mesaj"></p>
-    </section>
   </div>
-</main>
+</header>
+
+<div class="duzen">
+  <nav class="yan" role="tablist" aria-label="Hesap bölümleri" aria-orientation="vertical">
+    <button role="tab" id="sek-profil" aria-controls="pan-profil" aria-selected="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6"/></svg>Profil</button>
+    <button role="tab" id="sek-guvenlik" aria-controls="pan-guvenlik" aria-selected="false" tabindex="-1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.3 7.5 9.5 4.4-1.2 7.5-4.9 7.5-9.5V6L12 3z"/></svg>Güvenlik</button>
+    <button role="tab" id="sek-discord" aria-controls="pan-discord" aria-selected="false" tabindex="-1">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1.1a15.7 15.7 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7zM8.5 14.7c-1 0-1.9-.9-1.9-2.1s.8-2.1 1.9-2.1 1.9.9 1.9 2.1-.8 2.1-1.9 2.1zm7 0c-1 0-1.9-.9-1.9-2.1s.8-2.1 1.9-2.1 1.9.9 1.9 2.1-.8 2.1-1.9 2.1z"/></svg>Discord</button>
+  </nav>
+
+  <main class="icerik">
+    <div id="bantlar" aria-live="polite"></div>
+
+    <!-- PROFİL -->
+    <section role="tabpanel" id="pan-profil" aria-labelledby="sek-profil">
+      <div class="kapak"><img src="kapak-serit.webp" alt="" width="1232" height="185"></div>
+      <div class="kimlik">
+        <div class="avatar" id="avatar"><img class="rozet" src="sybv.webp" alt="SYBV rozeti" title="SYBV · Sen Yokken Biz Vardık" width="58" height="87"></div>
+        <div class="kimlik-yazi">
+          <h1 id="gorunen-ad">&nbsp;</h1>
+          <input id="foto" class="sr" type="file" accept="image/png,image/jpeg,image/webp">
+          <label class="foto-degis" for="foto" id="foto-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m3.5 17.5 5-5 4 4 2.5-2.5 5.5 5"/></svg>
+            <span>Fotoğrafı değiştir</span></label>
+          <p class="mesaj" id="foto-mesaj" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="izgara">
+        <form class="kart" id="profil-form" novalidate>
+          <h2>Profil bilgileri</h2>
+          <p class="alt-yazi">Adın ve fotoğrafın sitede ve hesap menüsünde böyle görünür.</p>
+          <hr>
+          <div class="satir-alan"><label for="ad">Görünen ad</label><input id="ad" type="text" maxlength="40" autocomplete="nickname" placeholder="Adını yaz"></div>
+          <div class="satir-alan"><label for="eposta">E-posta</label><input id="eposta" type="text" readonly></div>
+          <div class="satir-alan"><label for="yontem">Giriş yöntemi</label><input id="yontem" type="text" readonly></div>
+          <hr>
+          <button class="btn btn-ana" id="ad-kaydet" type="submit">Değişiklikleri kaydet</button>
+          <p class="mesaj" id="hesap-mesaj" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="kart uyelik" aria-label="SYBV üyeliği">
+          <img class="bayrak" src="sybv.webp" alt="SYBV" width="152" height="229">
+          <p class="slogan">Sen Yokken Biz Vardık</p>
+          <p class="rozet-not">SYBV rozeti hesabında</p>
+          <hr>
+          <div class="rol">
+            <svg class="dc" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1.1a15.7 15.7 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7zM8.5 14.7c-1 0-1.9-.9-1.9-2.1s.8-2.1 1.9-2.1 1.9.9 1.9 2.1-.8 2.1-1.9 2.1zm7 0c-1 0-1.9-.9-1.9-2.1s.8-2.1 1.9-2.1 1.9.9 1.9 2.1-.8 2.1-1.9 2.1z"/></svg>
+            <span id="rol-metin">…</span>
+            <svg class="durum-ikon gizli" id="rol-ikon" viewBox="0 0 34 34" fill="none" aria-hidden="true"><circle cx="17" cy="17" r="15.5" stroke="#8b52f6" stroke-width="2"/><path d="m11 17.5 4 4 8-8.5" stroke="#b18cff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <button type="button" class="bag gizli" id="rol-bag">Ekle</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- GÜVENLİK -->
+    <section role="tabpanel" id="pan-guvenlik" aria-labelledby="sek-guvenlik" hidden>
+      <form class="kart panel-kart" id="sifre-form" novalidate>
+        <h2>Şifre</h2>
+        <p class="alt-yazi" id="sifre-acik">Yeni bir şifre belirle. Google ile açtıysan bu şifreyle e-postanla da giriş yapabilirsin.</p>
+        <hr>
+        <div id="sifre-alanlar">
+          <input type="text" id="sifre-kullanici" autocomplete="username" hidden>
+          <div class="alan"><label for="yeni-sifre">Yeni şifre</label><input id="yeni-sifre" type="password" autocomplete="new-password" minlength="8" placeholder="En az 8 karakter"></div>
+          <div class="alan"><label for="yeni-sifre2">Yeni şifre (tekrar)</label><input id="yeni-sifre2" type="password" autocomplete="new-password" minlength="8"></div>
+          <button class="btn btn-ana" id="sifre-kaydet" type="submit">Şifreyi kaydet</button>
+          <p class="mesaj" id="sifre-mesaj" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <div class="kart panel-kart" style="margin-top:22px">
+        <h2>Oturum</h2>
+        <p class="alt-yazi">Bu cihazdaki oturumunu kapatır.</p>
+        <hr>
+        <button class="btn btn-hayalet" id="cikis-2" type="button">Çıkış yap</button>
+      </div>
+    </section>
+
+    <!-- DISCORD -->
+    <section role="tabpanel" id="pan-discord" aria-labelledby="sek-discord" hidden>
+      <form class="kart panel-kart" id="discord-form" novalidate>
+        <h2>Discord <span style="font:500 16px var(--body);color:var(--soluk);letter-spacing:0">(isteğe bağlı)</span></h2>
+        <p class="alt-yazi">Discord ID'ni eklersen sunucumuzda sana <b>SYBV</b> rolü verilir. Rol, bot tarafından birkaç dakika içinde otomatik atanır.</p>
+        <hr>
+        <div class="durum-satir"><span class="nokta" id="dc-nokta"></span><span id="dc-durum">…</span></div>
+        <div class="alan"><label for="discord">Discord kullanıcı ID'n (17-20 haneli sayı)</label><input id="discord" type="text" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="örn. 123456789012345678"></div>
+        <div class="dugmeler">
+          <button class="btn btn-ana" id="discord-kaydet" type="submit">Kaydet</button>
+          <button class="btn btn-hayalet" id="discord-sil" type="button">Kaldır</button>
+          <a class="btn btn-hayalet" href="https://discord.gg/n9tyDcqwbA" target="_blank" rel="noopener">Sunucuya katıl</a>
+        </div>
+        <p class="mesaj" id="discord-mesaj" role="status" aria-live="polite"></p>
+        <hr>
+        <details>
+          <summary>ID'mi nasıl bulurum?</summary>
+          <ol class="adimlar">
+            <li>Discord'da sol alttaki <b>dişli (Kullanıcı Ayarları)</b> simgesine tıkla.</li>
+            <li><b>Gelişmiş</b> bölümünü aç ve <b>Geliştirici Modu</b>'nu aç.</li>
+            <li>Ayarları kapat, sol alttaki <b>kendi profil fotoğrafına</b> tıkla (telefonda: profilin → sağ üstteki üç nokta).</li>
+            <li><b>Kullanıcı ID'sini Kopyala</b>'ya bas ve buraya yapıştır. Kullanıcı adın değil, uzun sayı olmalı.</li>
+          </ol>
+        </details>
+      </form>
+    </section>
+  </main>
+</div>
 <script src="supabase.js"></script>
 <script src="ortak.js"></script>
 <script src="hesabim.js"></script>

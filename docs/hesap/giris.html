@@ -7,55 +7,55 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Giriş yap · ARC</title>
 <link rel="icon" href="../arc.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Onest:ital,wght@0,400;0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@600&display=swap">
 <link rel="stylesheet" href="hesap.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@600&display=swap">
-<style>
-  main { min-height: calc(100dvh - 60px); display: grid; place-items: center; padding: 32px 0; }
-  .giris { width: min(420px, 100% - 32px); }
-  .giris h1 { font-size: 24px; margin: 10px 0 6px; }
-  .sekmeler { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #06050a; border: 1px solid var(--line); border-radius: 12px; padding: 4px; margin: 18px 0; }
-  .sekmeler button { border: 0; background: transparent; color: var(--mute); padding: 10px; border-radius: 9px; font: 600 14px/1 var(--body); cursor: pointer; }
-  .sekmeler button[aria-selected=true] { background: var(--deep-2); color: var(--text); }
-  .saglayici { width: 100%; margin-bottom: 8px; justify-content: flex-start; gap: 12px; }
-  .saglayici svg { width: 20px; height: 20px; flex: none; }
-  .saglayici small { margin-left: auto; color: var(--mute); font-weight: 500; }
-  form .btn-main { width: 100%; margin-top: 4px; }
-  .alt { margin-top: 12px; font-size: 14px; }
-  .alt button { background: none; border: 0; color: var(--lilac); cursor: pointer; font: inherit; padding: 0; text-decoration: underline; }
-</style>
+<link rel="stylesheet" href="giris.css">
 </head>
 <body>
-<nav class="ust"><div class="wrap"><a class="brand" href="https://arcappss.com.tr/"><img src="../arc.png" alt="">ARC <small>HESAP</small></a></div></nav>
-<main>
-  <div class="kart giris">
-    <span class="eyebrow">ARC hesabı</span>
-    <h1 id="baslik">Giriş yap</h1>
-    <p class="mute" style="margin:0">Hesap isteğe bağlı: siteyi ve ürünleri hesapsız da kullanabilirsin. Hesap açanlar <b>SYBV</b> rozetini alır, Discord ID ekleyenlere sunucumuzda SYBV rolü verilir.</p>
-    <p class="mesaj hata" id="ust-hata" role="alert"></p>
+<div class="bolme">
+  <aside class="gorsel">
+    <img class="serit" src="giris-serit.webp" alt="" width="724" height="1024" fetchpriority="high">
+    <a class="logo" href="../" aria-label="ARC ana sayfa">ARC<i></i></a>
+    <div class="imza"><img src="sybv.webp" alt="SYBV" width="54" height="81"><span>Sen Yokken Biz Vardık</span></div>
+  </aside>
 
-    <a class="btn btn-ghost saglayici" id="google" href="#" role="button">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.2c0-.8-.1-1.5-.2-2.2H12v4.2h6c-.3 1.4-1 2.5-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-8z"/><path fill="#34A853" d="M12 23c3 0 5.4-1 7.3-2.7l-3.5-2.7c-1 .7-2.3 1.1-3.8 1.1-2.9 0-5.4-2-6.3-4.6H2.1v2.8C3.9 20.6 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.7 14.1c-.2-.7-.4-1.4-.4-2.1s.1-1.4.4-2.1V7.1H2.1C1.4 8.6 1 10.2 1 12s.4 3.4 1.1 4.9l3.6-2.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.3 1.7l3.2-3.2C17.4 2 15 1 12 1 7.7 1 3.9 3.4 2.1 7.1l3.6 2.8C6.6 7.3 9.1 5.4 12 5.4z"/></svg>
-      Google ile devam et <small id="google-not"></small></a>
-    <a class="btn btn-ghost saglayici" id="tiktok" href="https://vzibpccxwknhakzgmxfy.supabase.co/functions/v1/tiktok-giris">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.1-2.8V9.2a6.3 6.3 0 1 0 5.4 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8a4.8 4.8 0 0 1-4.7-4.8z"/></svg>
-      TikTok ile devam et <small id="tiktok-not"></small></a>
+  <main class="form-taraf">
+    <div class="form-kutu">
+      <h1 id="baslik">Giriş yap</h1>
+      <p class="aciklama" id="aciklama">ARC hesabınla devam et.</p>
+      <p class="mesaj hata" id="ust-hata" role="alert"></p>
 
-    <div class="ayrac">ya da e-posta ile</div>
-    <div class="sekmeler" role="tablist">
-      <button role="tab" id="sek-giris" aria-selected="true">Giriş yap</button>
-      <button role="tab" id="sek-kayit" aria-selected="false">Hesap oluştur</button>
+      <div id="saglayicilar">
+        <a class="btn saglayici" id="google" href="#" role="button" data-durum="bekliyor" aria-describedby="google-not">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.2c0-.8-.1-1.5-.2-2.2H12v4.2h6c-.3 1.4-1 2.5-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-8z"/><path fill="#34A853" d="M12 23c3 0 5.4-1 7.3-2.7l-3.5-2.7c-1 .7-2.3 1.1-3.8 1.1-2.9 0-5.4-2-6.3-4.6H2.1v2.8C3.9 20.6 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.7 14.1c-.2-.7-.4-1.4-.4-2.1s.1-1.4.4-2.1V7.1H2.1C1.4 8.6 1 10.2 1 12s.4 3.4 1.1 4.9l3.6-2.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.3 1.7l3.2-3.2C17.4 2 15 1 12 1 7.7 1 3.9 3.4 2.1 7.1l3.6 2.8C6.6 7.3 9.1 5.4 12 5.4z"/></svg>
+          Google ile devam et <span class="cip gizli" id="google-not">Yakında</span></a>
+        <a class="btn saglayici" id="tiktok" href="#" role="button" data-durum="bekliyor" aria-describedby="tiktok-not">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.1-2.8V9.2a6.3 6.3 0 1 0 5.4 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8a4.8 4.8 0 0 1-4.7-4.8z"/></svg>
+          TikTok ile devam et <span class="cip gizli" id="tiktok-not">Yakında</span></a>
+        <div class="ayrac">veya</div>
+      </div>
+
+      <form id="form" novalidate>
+        <div class="alan gizli" id="ad-alan"><label for="ad">Görünen ad <span style="color:var(--soluk)">(isteğe bağlı)</span></label><input id="ad" type="text" autocomplete="nickname" maxlength="40"></div>
+        <div class="alan"><label for="eposta">E-posta</label><input id="eposta" type="email" autocomplete="email" inputmode="email" placeholder="ornek@posta.com" required></div>
+        <div class="alan" id="sifre-alan"><label for="sifre">Şifre</label>
+          <div class="girdi"><input id="sifre" type="password" autocomplete="current-password" required minlength="8">
+            <button type="button" class="goz" id="goz" aria-label="Şifreyi göster" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+        </div>
+        <p class="unuttum" id="unuttum-satir"><button type="button" class="bag" id="unuttum">Şifremi unuttum</button></p>
+        <button class="btn btn-ana" id="gonder" type="submit">Giriş yap</button>
+        <p class="mesaj" id="mesaj" role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="baglantilar">
+        <button type="button" class="bag" id="mod-degis">Hesap oluştur</button>
+        <span class="dik" aria-hidden="true"></span>
+        <a class="bag" id="misafir" href="../">Misafir olarak devam et</a>
+      </p>
     </div>
-
-    <form id="form" novalidate>
-      <div class="alan gizli" id="ad-alan"><label for="ad">Görünen ad</label><input id="ad" type="text" autocomplete="nickname" maxlength="40"></div>
-      <div class="alan"><label for="eposta">E-posta</label><input id="eposta" type="email" autocomplete="email" required></div>
-      <div class="alan"><label for="sifre">Şifre</label><input id="sifre" type="password" autocomplete="current-password" required minlength="8"></div>
-      <button class="btn btn-main" id="gonder" type="submit">Giriş yap</button>
-      <p class="mesaj" id="mesaj" role="status"></p>
-    </form>
-    <p class="alt" id="unuttum-satir"><button type="button" id="unuttum">Şifremi unuttum</button></p>
-  </div>
-</main>
+  </main>
+</div>
 <script src="supabase.js"></script>
 <script src="ortak.js"></script>
 <script src="giris.js"></script>

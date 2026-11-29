@@ -7,22 +7,31 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Şifre sıfırla · ARC</title>
 <link rel="icon" href="../arc.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Onest:ital,wght@0,400;0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@600&display=swap">
 <link rel="stylesheet" href="hesap.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@600&display=swap">
-<style>main { min-height: calc(100dvh - 60px); display: grid; place-items: center; } .kart { width: min(420px, 100% - 32px); } h1 { font-size: 22px; margin: 10px 0 14px; } .btn-main { width: 100%; }</style>
+<link rel="stylesheet" href="giris.css">
 </head>
 <body>
-<nav class="ust"><div class="wrap"><a class="brand" href="https://arcappss.com.tr/"><img src="../arc.png" alt="">ARC <small>HESAP</small></a></div></nav>
-<main>
-  <form class="kart" id="form" novalidate>
-    <span class="eyebrow">Hesap</span>
-    <h1>Yeni şifre belirle</h1>
-    <div class="alan"><label for="sifre">Yeni şifre</label><input id="sifre" type="password" autocomplete="new-password" minlength="8" required></div>
-    <div class="alan"><label for="sifre2">Yeni şifre (tekrar)</label><input id="sifre2" type="password" autocomplete="new-password" minlength="8" required></div>
-    <button class="btn btn-main" type="submit">Şifreyi kaydet</button>
-    <p class="mesaj" id="mesaj" role="status"></p>
-  </form>
-</main>
+<div class="bolme">
+  <aside class="gorsel">
+    <img class="serit" src="giris-serit.webp" alt="" width="724" height="1024" fetchpriority="high">
+    <a class="logo" href="../" aria-label="ARC ana sayfa">ARC<i></i></a>
+    <div class="imza"><img src="sybv.webp" alt="SYBV" width="54" height="81"><span>Sen Yokken Biz Vardık</span></div>
+  </aside>
+
+  <main class="form-taraf">
+    <form class="form-kutu" id="form" novalidate>
+      <h1>Yeni şifre</h1>
+      <p class="aciklama">ARC hesabın için yeni bir şifre belirle.</p>
+      <div class="alan"><label for="sifre">Yeni şifre</label><input id="sifre" type="password" autocomplete="new-password" minlength="8" placeholder="En az 8 karakter" required></div>
+      <div class="alan"><label for="sifre2">Yeni şifre (tekrar)</label><input id="sifre2" type="password" autocomplete="new-password" minlength="8" required></div>
+      <button class="btn btn-ana" id="gonder" type="submit">Şifreyi kaydet</button>
+      <p class="mesaj" id="mesaj" role="status" aria-live="polite"></p>
+      <p class="baglantilar"><a class="bag" href="giris.html">Girişe dön</a></p>
+    </form>
+  </main>
+</div>
 <script src="supabase.js"></script>
 <script src="ortak.js"></script>
 <script src="sifre.js"></script>

@@ -1,0 +1,49 @@
+/* Giriş / kayıt / şifre sayfaları: solda metal şerit, sağda form */
+.bolme { display: grid; grid-template-columns: 47fr 53fr; min-height: 100dvh; }
+.gorsel { position: sticky; top: 0; height: 100dvh; overflow: hidden; background: #1d1b23; }
+.gorsel > img.serit { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
+.gorsel::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgb(20 19 26 / .55), transparent 22%, transparent 78%, rgb(20 19 26 / .6)); }
+.gorsel .logo { position: absolute; z-index: 1; left: clamp(32px, 4vw, 56px); top: clamp(32px, 4.5vh, 48px); font-size: 38px; }
+.gorsel .logo i { width: 48px; }
+.imza { position: absolute; z-index: 1; left: clamp(32px, 4vw, 60px); bottom: clamp(32px, 5vh, 48px); display: flex; align-items: center; gap: 22px; }
+.imza img { width: 54px; height: auto; filter: drop-shadow(0 6px 14px rgb(0 0 0 / .5)); }
+.imza span { padding-left: 22px; border-left: 1px solid rgb(246 237 228 / .55); font: italic 500 24px/1.2 var(--body); color: var(--yazi); }
+
+.form-taraf { display: grid; place-items: center; padding: 56px clamp(24px, 6vw, 96px); background: var(--zemin-2); }
+.form-kutu { width: min(100%, 480px); }
+.form-kutu h1 { font-size: clamp(40px, 4.6vw, 64px); }
+.form-kutu .aciklama { margin: 14px 0 36px; font-size: 20px; color: var(--yazi-2); }
+#ust-hata:not(:empty) { margin: -16px 0 22px; padding: 12px 14px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--hata) 40%, var(--cizgi)); background: color-mix(in srgb, var(--hata) 8%, var(--yuzey)); }
+
+.saglayici { width: 100%; min-height: 60px; justify-content: flex-start; gap: 18px; padding: 0 18px 0 32px; margin-bottom: 18px; font-size: 18px; border-color: var(--cizgi-2); background: var(--yuzey); }
+.saglayici svg { width: 28px; height: 28px; flex: none; }
+.saglayici .cip { margin-left: auto; }
+.saglayici[aria-disabled=true] { color: var(--soluk); cursor: default; }
+.saglayici[aria-disabled=true]:hover { border-color: var(--cizgi-2); }
+.saglayici[data-durum=bekliyor] { opacity: .6; }
+
+.unuttum { margin: -4px 0 26px; }
+#gonder { width: 100%; min-height: 64px; font-size: 20px; border-radius: 12px; }
+.baglantilar { display: flex; align-items: center; justify-content: center; gap: 32px; margin: 40px 0 0; flex-wrap: wrap; }
+.baglantilar .dik { width: 1px; height: 26px; background: var(--yazi-2); opacity: .7; }
+.baglantilar a.bag { padding: 4px 0; }
+
+/* Telefon: önce form; büyük görsel kompakt ARC başlığına döner */
+@media (max-width: 880px) {
+  .bolme { grid-template-columns: 1fr; min-height: 0; }
+  .gorsel { position: relative; height: 112px; }
+  .gorsel > img.serit { object-position: 50% 58%; }
+  .gorsel::after { background: linear-gradient(90deg, rgb(14 13 19 / .92) 0%, rgb(14 13 19 / .55) 45%, rgb(14 13 19 / .1) 100%); }
+  .gorsel .logo { left: 20px; top: 50%; translate: 0 -50%; font-size: 30px; }
+  .gorsel .logo i { width: 40px; }
+  .imza { left: auto; right: 16px; bottom: 50%; translate: 0 50%; gap: 0; }
+  .imza img { width: 34px; }
+  .imza span { display: none; }
+  .form-taraf { place-items: start center; padding: 28px 20px 40px; }
+  .form-kutu .aciklama { margin: 10px 0 26px; font-size: 17px; }
+  .saglayici { min-height: 54px; padding-left: 20px; font-size: 16px; margin-bottom: 12px; }
+  .saglayici svg { width: 24px; height: 24px; }
+  .ayrac { margin: 20px 0 22px; }
+  #gonder { min-height: 56px; font-size: 18px; }
+  .baglantilar { gap: 20px; margin-top: 28px; }
+}
