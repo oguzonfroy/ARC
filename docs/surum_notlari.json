@@ -1,6 +1,38 @@
 {
   "surumler": [
     {
+      "surum": "v3.0.58",
+      "tarih": "2026-11-29",
+      "tr": [
+        {
+          "baslik": "Yeni modül: Test Fish",
+          "aciklama": "Balık halkasını ARC oynar: ibre açık mor bölgeye gelince E'ye kendisi basar. Hub'da Test Fish kartından açılır; oltayı sen seçersin."
+        },
+        {
+          "baslik": "Canlı halka ve balık geçmişi",
+          "aciklama": "Panelde halka, ibre ve hedef bölge canlı görünüyor; tutulan ve kaçan balıklar ve E'nin bölgenin neresinde basıldığı kaydediliyor."
+        },
+        {
+          "baslik": "Güvenli çalışma",
+          "aciklama": "Yalnız FiveM öndeyken ve yalnız E tuşuna basar; her halkaya bir kez basar, emin değilse hiç basmaz ve sıradaki balığı bekler."
+        }
+      ],
+      "en": [
+        {
+          "baslik": "New module: Test Fish",
+          "aciklama": "ARC plays the fishing ring: it presses E by itself when the needle reaches the light purple zone. Open it from the Test Fish card in the Hub; you pick the rod yourself."
+        },
+        {
+          "baslik": "Live ring and fish history",
+          "aciklama": "The panel shows the ring, the needle and the target zone live, and records caught and missed fish and where in the zone E was pressed."
+        },
+        {
+          "baslik": "Safe by design",
+          "aciklama": "It only presses E, and only while FiveM is in front; once per ring, and never when it isn't sure, it just waits for the next fish."
+        }
+      ]
+    },
+    {
       "surum": "v3.0.57",
       "tarih": "2026-11-26",
       "tr": [
