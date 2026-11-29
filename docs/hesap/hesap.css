@@ -1,0 +1,53 @@
+/* ARC sitesinin dili (docs/index.html ile aynı jetonlar) */
+:root {
+  --ink: #07060b; --deep: #0f0c18; --deep-2: #16121f; --line: #2a2240;
+  --violet: #8b5cf6; --lilac: #c4a8ff; --text: #ece8f6; --mute: #9a92b3;
+  --ok: #22c55e; --warn: #eab308; --err: #ef4444;
+  --display: "Unbounded", "Segoe UI", system-ui, sans-serif;
+  --body: "Onest", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--ink); color: var(--text); font: 400 16px/1.55 var(--body); margin: 0; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--display); margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+.wrap { width: min(1200px, 100% - 32px); margin-inline: auto; }
+nav.ust { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--ink) 85%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+nav.ust .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 800 18px/1 var(--display); letter-spacing: .06em; }
+.brand img { width: 32px; height: 32px; }
+.brand small { font: 600 11px/1 var(--mono); letter-spacing: .16em; color: var(--lilac); }
+.nav-sag { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 11px; padding: 11px 18px; font: 600 15px/1 var(--body); text-decoration: none; border: 1px solid transparent; cursor: pointer; color: var(--text); background: transparent; transition: transform .15s, background .15s, border-color .15s; }
+.btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--lilac); outline-offset: 2px; }
+.btn-main { background: var(--violet); color: #fff; }
+.btn-main:hover { background: #9a6bff; }
+.btn-ghost { border-color: var(--line); }
+.btn-ghost:hover { border-color: var(--violet); }
+.btn-tehlike { border-color: color-mix(in srgb, var(--err) 55%, var(--line)); color: #ffb4b4; }
+.btn-tehlike:hover { background: color-mix(in srgb, var(--err) 15%, transparent); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.btn-k { padding: 8px 12px; font-size: 13.5px; border-radius: 9px; }
+.kart { background: var(--deep); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.kart h2 { font-size: 17px; margin-bottom: 12px; }
+.eyebrow { font: 600 12px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--lilac); }
+.mute { color: var(--mute); }
+.alan { display: grid; gap: 6px; margin-bottom: 12px; }
+.alan label { font-size: 13.5px; color: var(--mute); }
+input[type=text], input[type=email], input[type=password], select {
+  width: 100%; font: 500 15px/1.2 var(--body); color: var(--text); background: #06050a; border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; }
+input[readonly] { font-family: var(--mono); font-size: 13px; }
+.mesaj { min-height: 22px; font-size: 14px; margin: 6px 0 0; }
+.mesaj.hata { color: #ff9c9c; } .mesaj.ok { color: #86efac; }
+.pill { font: 600 12px/1 var(--body); padding: 6px 10px; border-radius: 999px; background: var(--deep-2); border: 1px solid var(--line); display: inline-flex; gap: 6px; align-items: center; }
+.pill.ok { color: #86efac; border-color: color-mix(in srgb, var(--ok) 45%, var(--line)); }
+.pill.uyari { color: #fde68a; border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); }
+.pill.hata { color: #fca5a5; border-color: color-mix(in srgb, var(--err) 45%, var(--line)); }
+.nokta { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+dialog { background: var(--deep); color: var(--text); border: 1px solid var(--line); border-radius: 16px; padding: 22px; max-width: min(460px, 100% - 32px); }
+dialog::backdrop { background: rgb(0 0 0 / .6); }
+.satir { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.ayrac { display: flex; align-items: center; gap: 12px; color: var(--mute); font-size: 13px; margin: 16px 0; }
+.ayrac::before, .ayrac::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.gizli, [hidden] { display: none !important; }

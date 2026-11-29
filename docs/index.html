@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ARC Studio</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://www.facebook.com; media-src 'self' blob:; connect-src 'self' https://vzibpccxwknhakzgmxfy.supabase.co https://api.github.com https://www.facebook.com https://connect.facebook.net; form-action 'self' https://www.shopier.com; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://www.facebook.com https://vzibpccxwknhakzgmxfy.supabase.co https://*.googleusercontent.com https://*.tiktokcdn.com https://*.tiktokcdn-us.com; media-src 'self' blob:; connect-src 'self' https://vzibpccxwknhakzgmxfy.supabase.co https://api.github.com https://www.facebook.com https://connect.facebook.net; form-action 'self' https://www.shopier.com; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="ARC: ETS2 Auto Drive, ARC Play, Rina Auto Fishing, ARC Macro ve ARC Drive tek uygulamada; ARC Phone FiveM scripti.">
 <meta property="og:title" content="ARC Studio">
@@ -62,6 +62,25 @@
   nav .btn { padding: 10px 18px; font-size: 15px; }
   .nav-cta { display: flex; gap: 8px; }
   @media (max-width: 520px) { .nav-cta .btn-ghost { display: none; } }
+  .nav-cta .hesap-btn { display: inline-flex; }
+  @media (max-width: 760px) { .nav-cta .btn-ghost:not(.hesap-btn) { display: none; } }
+  /* misafir daveti (site hesabı) */
+  .davet { position: fixed; z-index: 30; top: 78px; right: max(16px, env(safe-area-inset-right, 0px)); width: min(340px, calc(100% - 32px)); padding: 18px 18px 16px; border-radius: 16px;
+    background: var(--deep); border: 1px solid var(--line); box-shadow: 0 18px 50px rgb(0 0 0 / .55); transition: opacity .2s, transform .2s; }
+  .davet[hidden] { display: none; }
+  .davet h3 { font-size: 17px; margin: 0 30px 6px 0; }
+  .davet p { margin: 0 0 14px; color: var(--mute); font-size: 14.5px; }
+  .davet .satir { display: flex; flex-wrap: wrap; gap: 8px; }
+  .davet .btn { padding: 10px 14px; font-size: 14px; }
+  .davet .gec { background: none; border: 0; color: var(--mute); font: 600 14px/1 var(--body); cursor: pointer; padding: 10px 6px; }
+  .davet .gec:hover { color: var(--text); }
+  .davet-x { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border-radius: 9px; border: 0; background: none; color: var(--mute); font-size: 16px; cursor: pointer; }
+  .davet-x:hover { color: var(--text); background: var(--deep-2); }
+  .davet h3 img { width: 22px; vertical-align: -4px; margin-right: 6px; }
+  /* giriş yapan üyenin rozetli avatarı (SYBV rozeti sağ altta) */
+  .hesap-btn .av { position: relative; width: 26px; height: 26px; flex: none; }
+  .hesap-btn .av img.f, .hesap-btn .av span { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; display: grid; place-items: center; background: var(--deep-2); font: 700 12px/1 var(--display); color: var(--lilac); }
+  .hesap-btn .av img.r { position: absolute; right: -5px; bottom: -5px; width: 13px; }
 
   /* hero */
   .hero { position: relative; padding-block: clamp(48px, 7vw, 88px) clamp(64px, 8vw, 100px); overflow: hidden; }
@@ -1008,7 +1027,7 @@
   <div class="wrap">
     <a class="brand" href="#top"><img src="arc.png" alt="">ARC</a>
     <div class="links"><a class="nav-free" href="#ucretsiz">Ücretsiz</a><a href="#urunler">Ürünler</a><a href="#indir">İndir</a><a href="#yenilikler">Yenilikler</a><a href="#lisans">Lisans</a><a href="#sss">SSS</a></div>
-    <div class="nav-cta"><a class="btn btn-ghost" href="#indir">İndir</a><a class="btn btn-main" href="#lisans">Satın Al</a></div>
+    <div class="nav-cta"><a class="btn btn-ghost hesap-btn" id="hesap-btn" href="hesap/giris.html">Giriş yap</a><a class="btn btn-ghost" href="#indir">İndir</a><a class="btn btn-main" href="#lisans">Satın Al</a></div>
   </div>
 </nav>
 
@@ -1666,6 +1685,47 @@
     <div class="od-sonuc" id="od-sonuc" aria-live="polite"></div>
   </div>
 </dialog>
+<div class="davet" id="davet" role="dialog" aria-labelledby="davet-baslik" aria-describedby="davet-metin" hidden>
+  <button type="button" class="davet-x" id="davet-x" aria-label="Kapat">✕</button>
+  <h3 id="davet-baslik"><img src="sybv-rozet.webp" alt="">Hesap oluşturmak ister misin?</h3>
+  <p id="davet-metin">İsteğe bağlı: hesap açanlar profillerinde <b>SYBV</b> (Sen Yokken Biz Vardık) rozetini alır. Discord ID'ni eklersen sunucumuzda SYBV rolü de verilir. Siteyi ve ürünleri hesapsız da kullanabilirsin.</p>
+  <div class="satir">
+    <a class="btn btn-main" id="davet-kayit" href="hesap/giris.html?mod=kayit">Hesap oluştur</a>
+    <a class="btn btn-ghost" id="davet-giris" href="hesap/giris.html">Giriş yap</a>
+    <button type="button" class="gec" id="davet-gec">Şimdilik geç</button>
+  </div>
+</div>
+<script>
+/* Site hesabı (Supabase Auth, sayfalar hesap/): oturum bu sitenin localStorage'ında; burada yalnız okunur.
+   Ad/fotoğraf özeti hesap/ sayfası yazar (arc_hesap_ozet). */
+(() => {
+  const oku = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+  const ANAHTAR = 'arc_davet_gec';
+  const davet = document.getElementById('davet');
+  const kapat = () => { davet.hidden = true; try { localStorage.setItem(ANAHTAR, '1'); } catch {} document.removeEventListener('keydown', esc); };
+  const esc = (e) => { if (e.key === 'Escape') kapat(); };
+  document.getElementById('davet-x').onclick = kapat;
+  document.getElementById('davet-gec').onclick = kapat;
+  let oturum = null, ozet = {};
+  try { oturum = JSON.parse(oku('sb-vzibpccxwknhakzgmxfy-auth-token') || 'null'); ozet = JSON.parse(oku('arc_hesap_ozet') || '{}') || {}; } catch {}
+  if (oturum && oturum.user) {
+    const m = oturum.user.user_metadata || {};
+    const ad = ozet.ad || m.ad || m.full_name || m.name || '';
+    const foto = ozet.avatar !== undefined ? ozet.avatar : (m.avatar_url || m.picture || '');
+    const btn = document.getElementById('hesap-btn');
+    btn.href = 'hesap/';
+    btn.textContent = '';
+    const av = document.createElement('span'); av.className = 'av';
+    if (/^https:\/\//.test(foto)) { const f = document.createElement('img'); f.className = 'f'; f.alt = ''; f.referrerPolicy = 'no-referrer'; f.src = foto; av.append(f); }
+    else { const h = document.createElement('span'); h.textContent = (ad || '?').charAt(0).toLocaleUpperCase('tr-TR'); av.append(h); }
+    const r = document.createElement('img'); r.className = 'r'; r.src = 'sybv-rozet.webp'; r.alt = 'SYBV'; av.append(r);
+    btn.append(av, document.createTextNode('Hesabım'));
+    return;
+  }
+  if (oku(ANAHTAR)) return;
+  setTimeout(() => { davet.hidden = false; document.addEventListener('keydown', esc); }, 1500);
+})();
+</script>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden>
   <img src="arc.png" alt="">
   <div><b id="toast-t"></b><span id="toast-s"></span></div>
