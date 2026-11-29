@@ -1,8 +1,8 @@
 {
-  "version": "0.1.5",
-  "url": "https://github.com/oguzonfroy/ARC/releases/download/studio-v0.1.5/ARC-Studio-Setup-0.1.5.exe",
-  "sha256": "341fa6a8e00d8d471de8bf98a46867cac8535a3f98567a1ca4488c76f2f2fccf",
-  "size": 209116517,
-  "notes": "İşaretler ve notlar, sağ tık menüleri (böl, kırp, hız, sil ve boşluğu kapat), ARC Auto Reels ile en iyi anlardan otomatik dikey video, 720p-4K çıktı ve 4K videolarda akıcı önizleme.",
-  "sig": "V7RgaCKqH3ZAIZALj5zDr18HOF3yEDNTNhP5grO93hAKTlMCkZybGyu6Rg4XOaoe/57G1A8QQIRNigJl8k/2DQ=="
+  "version": "0.1.6",
+  "url": "https://github.com/oguzonfroy/ARC/releases/download/studio-v0.1.6/ARC-Studio-Setup-0.1.6.exe",
+  "sha256": "c5daf055bb01d1e91d7294a38fc39defd8b2897adf39f039ebb662cdad1342dc",
+  "size": 209120560,
+  "notes": "Anonim kullanım istatistiği (Ayarlar'dan kapatılabilir), güncellenmiş gizlilik politikası.",
+  "sig": "L4E+7hrR2kQ8wdi/LE/RCbo85S0eXVNHTbv1KsRWKA92hTQihvUDm9InCtSLbUrJ/+fje/YiApyv0WguWX30Bw=="
 }
