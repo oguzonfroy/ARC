@@ -23,8 +23,8 @@
     if (d.product) { $('od-baslik').textContent = d.product; $('od-urun').textContent = d.product; }
     if (d.status === 'not_configured') {   // ürün sayfası modu: 3. adım ve açıklama buna göre
       const a3 = document.querySelector('.adim3:nth-child(3) p'); if (a3) a3.textContent = 'Ödeme biter bitmez anahtarın e-postana gelir. İndir sayfasına girip ARC\'ı indirirsin.';
-      const ld = document.querySelector('#lisans .lead'); if (ld) ld.textContent = 'Kartınla güvenle öde, lisans anahtarın ödeme biter bitmez e-postanda. Ödeme Pazarta güvencesiyle alınır.';
-      const a2 = document.querySelector('.adim3:nth-child(1) p'); if (a2) a2.textContent = 'Satın Al\'a bas, Pazarta\'daki ARC sayfasına gidersin. Adını ve e-postanı orada girersin.';
+      const ld = document.querySelector('#lisans .lead'); if (ld) ld.textContent = 'Kartınla güvenle öde, lisans anahtarın ödeme biter bitmez e-postanda. Ödeme güvenli altyapıyla alınır.';
+      const a2 = document.querySelector('.adim3:nth-child(1) p'); if (a2) a2.textContent = 'Satın Al\'a bas, güvenli ödeme sayfasına gidersin. Adını ve e-postanı orada girersin.';
     }
     const s = sureYazi(d.duration_minutes);
     $('lic-sure').textContent = s || 'SÜRESİZ';
@@ -93,8 +93,8 @@
 
   const formuAc = () => {
     {   // satış yalnız Pazarta ürün sayfasından (site içi ödeme formu kapalı)
-      sonucGoster({ tur: 'bekle', baslik: "Pazarta'ya yönlendiriliyorsun", metin: 'Ödemeyi Pazarta\'nın güvenli sayfasında yap. Anahtarın ödeme biter bitmez e-postana gelir (gereksiz klasörüne de bak).',
-        butonlar: [{ yazi: "Pazarta'da öde", href: SATIS_URUN, ana: true }] });
+      sonucGoster({ tur: 'bekle', baslik: "Güvenli ödeme sayfasına yönlendiriliyorsun", metin: 'Ödemeyi güvenli ödeme sayfasında yap. Anahtarın ödeme biter bitmez e-postana gelir (gereksiz klasörüne de bak).',
+        butonlar: [{ yazi: "Güvenli ödemeye geç", href: SATIS_URUN, ana: true }] });
       setTimeout(() => { location.href = SATIS_URUN; }, 1600);
       return;
     }
@@ -125,7 +125,7 @@
     try { localStorage.setItem('arc_odeme', JSON.stringify(alanlar)); } catch {}
 
     const btn = $('od-git'), eski = btn.innerHTML;
-    btn.disabled = true; btn.innerHTML = '<span class="yukleniyor" aria-hidden="true"></span>Shopier\'e yönlendiriliyorsun…';
+    btn.disabled = true; btn.innerHTML = '<span class="yukleniyor" aria-hidden="true"></span>Güvenli ödemeye yönlendiriliyorsun…';
     $('od-msg').textContent = '';
     try {
       const d = await istek({ action: 'pay_start', name: alanlar.ad, surname: alanlar.soyad, email: alanlar.email, phone: alanlar.tel, city: alanlar.sehir, consent: true });
