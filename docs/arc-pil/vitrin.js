@@ -19,7 +19,7 @@
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((g) => {
       if (g.some((e) => e.isIntersecting)) { sahne.classList.add('pv-girdi'); io.disconnect(); }
-    }, { threshold: 0.3 });
+    }, { threshold: 0.15 });
     io.observe(sahne);
   } else {
     sahne.classList.add('pv-girdi');
