@@ -155,7 +155,7 @@
       if (!j || !/^\d+\.\d+\.\d+$/.test(j.version || '')) return;
       const url = `https://github.com/oguzonfroy/ARC/releases/download/${on}${j.version}/${dosya}${j.version}.exe`;
       if (j.url !== url || !/^[0-9a-f]{64}$/.test(j.sha256 || '')) return;
-      a.forEach((x) => { x.href = url; });
+      a.forEach((x) => { x.dataset.adres = url; });
       $$(`[data-boyut="${urun}"]`).forEach((x) => { x.textContent = `Sürüm ${j.version}` + (j.size > 0 ? ` · ${(j.size / 1048576).toFixed(j.size < 5e7 ? 1 : 0).replace('.', ',')} MB` : ''); });
       $$(`[data-sha="${urun}"]`).forEach((x) => { x.textContent = j.sha256; x.closest('[hidden]')?.removeAttribute('hidden'); });
     });
@@ -191,14 +191,32 @@
     $('h3', k).textContent = son.surum + ' yayında'; $('p', k).textContent = son.tr[0] ? son.tr[0].baslik + '. ' + son.tr[0].aciklama.split(/(?<=\.)\s/)[0] : '';
   });
 
-  /* ---- ücretsiz indirme sayacı (IP ve çerez saklanmaz; indirme hemen başlar) ---- */
-  document.addEventListener('click', (e) => {
-    const a = e.target.closest && e.target.closest('a[data-urun]'); if (!a) return;
-    try {
-      fetch(`${SB}/rest/v1/rpc/free_download`, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', apikey: ANAHTAR },
-        body: JSON.stringify({ p_product: a.dataset.urun, p_ref: document.referrer || null, p_utm: new URLSearchParams(location.search).get('utm_source') }) }).catch(() => {});
-    } catch {}
-  });
+  /* ---- ücretsiz uygulamalar yalnız üyelere: giriş yoksa girişe, varsa sunucuya üye adına yaz, sonra indir ---- */
+  (() => {
+    const dugmeler = $$('a[data-uye-indir]'); if (!dugmeler.length) return;
+    // latest.json gelmeden basılırsa son bilinen sürüm iner
+    const SABIT = { arc: '/arc-pil/ARC-Kurulum-0.1.1.exe', studio: 'https://github.com/oguzonfroy/ARC/releases/download/studio-v0.1.6/ARC-Studio-Setup-0.1.6.exe',
+      soundpad: 'https://github.com/oguzonfroy/ARC/releases/download/soundpad-v1.0.1/UniversalSoundpad-Setup-1.0.1.exe' };
+    const girise = () => '/hesap/giris.html?donus=' + encodeURIComponent(location.pathname + location.search);
+    const oturum = () => { try { const o = JSON.parse(oku('sb-vzibpccxwknhakzgmxfy-auth-token') || 'null'); return o && o.user && o.access_token ? o : null; } catch { return null; } };
+    const metin = (a, t) => { const n = [...a.childNodes].reverse().find((x) => x.nodeType === 3); if (n) n.textContent = t; };
+    dugmeler.forEach((a) => { a.href = girise(); if (oturum()) metin(a, 'Ücretsiz indir'); });
+    document.addEventListener('click', async (e) => {
+      const a = e.target.closest && e.target.closest('a[data-uye-indir]'); if (!a) return;
+      e.preventDefault();
+      const o = oturum();
+      // süresi dolmuş oturumu giriş sayfası yeniler ve buraya geri döner
+      if (!o || (o.expires_at && o.expires_at * 1000 < Date.now() + 30000)) { location.href = girise(); return; }
+      const adres = a.dataset.adres || SABIT[a.dataset.urun]; if (!adres || a.dataset.bekle) return;
+      a.dataset.bekle = '1';
+      try {
+        const r = await fetch(`${SB}/rest/v1/rpc/free_download`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: ANAHTAR, Authorization: 'Bearer ' + o.access_token },
+          body: JSON.stringify({ p_product: a.dataset.urun, p_ref: document.referrer || null, p_utm: new URLSearchParams(location.search).get('utm_source') }) });
+        if (r.status === 401 || r.status === 403) { location.href = girise(); return; }
+      } catch {} finally { delete a.dataset.bekle; }
+      location.href = adres;
+    });
+  })();
 
   /* ---- çerez: Meta Pixel yalnız "Kabul et" denirse yüklenir (KVKK açık rıza) ---- */
   (() => {
@@ -215,7 +233,7 @@
     $('#cerez-tercih').addEventListener('click', (e) => { e.preventDefault(); s.hidden = false; $('#cerez-red').focus(); });
     const t = oku('arc_reklam_cerez');
     if (t === 'evet') pixel(); else if (t !== 'hayir') s.hidden = false;
-    document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[data-urun]'); if (a && window.fbq && oku('arc_reklam_cerez') === 'evet') fbq('track', 'Lead', { content_name: a.dataset.urun }); });
+    document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[data-uye-indir]'); if (a && window.fbq && oku('arc_reklam_cerez') === 'evet') fbq('track', 'Lead', { content_name: a.dataset.urun }); });
   })();
 
   /* ---- anonim ziyaret sayacı: çerez kullanmaz, IP saklamaz ---- */
