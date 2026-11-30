@@ -2,8 +2,8 @@
 // ödeme sonrası Shopier bu sayfaya ?odeme=ok&s=SİPARİŞ&t=TOKEN ile döner ve anahtar ekranda gösterilir.
 (() => {
   const PAY = 'https://vzibpccxwknhakzgmxfy.supabase.co/functions/v1/shopier-webhook';
-  // Shopier ödeme modülü (API kullanıcı/şifre) açılana kadar Shopier'deki ürün sayfasından satılır; key yine otomatik e-postayla gelir
-  const SHOPIER_URUN = 'https://www.shopier.com/ARCAPP/53465254';
+  // 2026-12-01: Shopier kapandı, satış Pazarta ürün sayfasından; key pazarta-webhook ile otomatik e-postaya gider
+  const SATIS_URUN = 'https://pazarta.com/s/arcapp/p/9fa69f627d';
   const $ = (id) => document.getElementById(id);
   const dlg = $('odeme'), satinBtn = $('satin-btn'), formEkran = $('od-form-ekran'), sonucEkran = $('od-sonuc-ekran'), sonuc = $('od-sonuc');
   const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -23,8 +23,8 @@
     if (d.product) { $('od-baslik').textContent = d.product; $('od-urun').textContent = d.product; }
     if (d.status === 'not_configured') {   // ürün sayfası modu: 3. adım ve açıklama buna göre
       const a3 = document.querySelector('.adim3:nth-child(3) p'); if (a3) a3.textContent = 'Ödeme biter bitmez anahtarın e-postana gelir. İndir sayfasına girip ARC\'ı indirirsin.';
-      const ld = document.querySelector('#lisans .lead'); if (ld) ld.textContent = 'Kartınla güvenle öde, lisans anahtarın ödeme biter bitmez e-postanda. Ödeme Shopier güvencesiyle alınır.';
-      const a2 = document.querySelector('.adim3:nth-child(1) p'); if (a2) a2.textContent = 'Satın Al\'a bas, Shopier\'deki ARC sayfasına gidersin. Adını ve e-postanı orada girersin.';
+      const ld = document.querySelector('#lisans .lead'); if (ld) ld.textContent = 'Kartınla güvenle öde, lisans anahtarın ödeme biter bitmez e-postanda. Ödeme Pazarta güvencesiyle alınır.';
+      const a2 = document.querySelector('.adim3:nth-child(1) p'); if (a2) a2.textContent = 'Satın Al\'a bas, Pazarta\'daki ARC sayfasına gidersin. Adını ve e-postanı orada girersin.';
     }
     const s = sureYazi(d.duration_minutes);
     $('lic-sure').textContent = s || 'SÜRESİZ';
@@ -92,10 +92,10 @@
   };
 
   const formuAc = () => {
-    if (bilgi.status === 'not_configured') {
-      sonucGoster({ tur: 'bekle', baslik: "Shopier'e yönlendiriliyorsun", metin: 'Ödemeyi Shopier\'in güvenli sayfasında yap. Anahtarın ödeme biter bitmez e-postana gelir (gereksiz klasörüne de bak).',
-        butonlar: [{ yazi: "Shopier'de öde", href: SHOPIER_URUN, ana: true }] });
-      setTimeout(() => { location.href = SHOPIER_URUN; }, 1600);
+    {   // satış yalnız Pazarta ürün sayfasından (site içi ödeme formu kapalı)
+      sonucGoster({ tur: 'bekle', baslik: "Pazarta'ya yönlendiriliyorsun", metin: 'Ödemeyi Pazarta\'nın güvenli sayfasında yap. Anahtarın ödeme biter bitmez e-postana gelir (gereksiz klasörüne de bak).',
+        butonlar: [{ yazi: "Pazarta'da öde", href: SATIS_URUN, ana: true }] });
+      setTimeout(() => { location.href = SATIS_URUN; }, 1600);
       return;
     }
     try { const k = JSON.parse(localStorage.getItem('arc_odeme') || '{}'); for (const a of ['ad', 'soyad', 'email', 'tel', 'sehir']) if (k[a] && !$('od-' + a).value) $('od-' + a).value = k[a]; } catch {}
@@ -135,7 +135,7 @@
       document.body.append(f); f.submit();
     } catch (err) {
       // Ödeme sunucusuna hiç ulaşılamıyorsa (ör. Supabase kotası) satış Shopier'deki ürün sayfasından sürer
-      if (!err || !err.message || /fetch|network/i.test(err.message)) { location.href = SHOPIER_URUN; return; }
+      if (!err || !err.message || /fetch|network/i.test(err.message)) { location.href = SATIS_URUN; return; }
       $('od-msg').textContent = err && err.message && !/fetch|network/i.test(err.message) ? err.message : 'Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.';
       btn.disabled = false; btn.innerHTML = eski;
     }
