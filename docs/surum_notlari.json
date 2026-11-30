@@ -1,6 +1,22 @@
 {
   "surumler": [
     {
+      "surum": "v3.0.59",
+      "tarih": "2026-11-30",
+      "tr": [
+        {
+          "baslik": "Oyun Değiştir düzeltildi",
+          "aciklama": "Auto Fishing gibi uygulamalarda Oyun Değiştir'e basınca ARC tamamen kapanabiliyordu; artık ARC Hub açılıyor. \"Sormadan son seçtiğimi aç\" açıkken de istediğin uygulamaya dönebilirsin."
+        }
+      ],
+      "en": [
+        {
+          "baslik": "Switch Game fixed",
+          "aciklama": "Pressing Switch Game in apps like Auto Fishing could close ARC entirely; it now opens the ARC Hub. You can go back to any app even with \"open my last pick without asking\" turned on."
+        }
+      ]
+    },
+    {
       "surum": "v3.0.58",
       "tarih": "2026-11-29",
       "tr": [
