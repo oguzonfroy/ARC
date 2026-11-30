@@ -110,11 +110,14 @@
     if (d.length) ac(h > 0 ? h : 0);
   });
 
+  /* ---- yorum şeridi okları ---- */
+  $$('[data-kaydir]').forEach((b) => b.addEventListener('click', () => { const s = $('#yorum-seridi'); s.scrollBy({ left: +b.dataset.kaydir * (s.firstElementChild.offsetWidth + 14) * 2, behavior: 'smooth' }); }));
+
   /* ---- görsel büyütme ---- */
   const isik = $('#isik');
   if (isik) {
     let grup = [], no = 0;
-    const goster = (i) => { no = (i + grup.length) % grup.length; const r = $('img', grup[no]); $('img', isik).src = r.currentSrc || r.src; $('img', isik).alt = r.alt; $('#isik-yazi').textContent = r.alt; };
+    const goster = (i) => { no = (i + grup.length) % grup.length; const r = $('img', grup[no]); $('img', isik).src = r.currentSrc || r.src; $('img', isik).alt = r.alt; $('#isik-yazi').textContent = r.alt; isik.classList.toggle('yorum', !!grup[no].closest('.yorumlar')); };
     $$('.galeri').forEach((g) => { const b = $$('button', g); b.forEach((x, i) => x.addEventListener('click', () => { grup = b; goster(i); dialogAc(isik); })); });
     $('#isik-once').addEventListener('click', () => goster(no - 1)); $('#isik-sonra').addEventListener('click', () => goster(no + 1));
     isik.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') goster(no - 1); if (e.key === 'ArrowRight') goster(no + 1); });
