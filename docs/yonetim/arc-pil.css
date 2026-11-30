@@ -1,0 +1,51 @@
+:root {
+  --zemin: #0c0b10; --yuzey: #131218; --kart: #17161c; --cizgi: #27262d; --yazi: #f4eee7; --yazi-2: #d6d0d9;
+  --soluk: #9c97a3; --mor: #8b5cf6; --lavanta: #b997f6; --mavi: #7cc4ff; --yesil: #7ee2b0; --hata: #ff7a6b;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--zemin); color: var(--yazi); font: 400 15px/1.5 Onest, system-ui, sans-serif; }
+.gizli { display: none !important; }
+.ust { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; height: 68px; padding: 0 28px;
+  background: linear-gradient(100deg, #1a1820, #24212c 55%, #3a3446 72%, #1b1a21); border-bottom: 1px solid var(--cizgi); }
+.logo { font: 600 24px Unbounded, sans-serif; letter-spacing: .04em; display: inline-flex; align-items: center; gap: 8px; }
+.logo i { width: 18px; height: 5px; background: var(--mor); transform: skewX(-25deg); border-radius: 2px; }
+.ayir { width: 1px; height: 26px; background: var(--cizgi); }
+.baslik { color: var(--yazi-2); font-weight: 500; }
+.cikis { margin-left: auto; background: none; border: 1px solid var(--cizgi); color: var(--yazi-2); border-radius: 8px; padding: 8px 14px; font: inherit; cursor: pointer; }
+main { max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; }
+.kart { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 14px; padding: 20px 22px; }
+.giris { max-width: 440px; margin: 40px auto; display: grid; gap: 10px; }
+.giris h1 { margin: 0; font: 600 22px Unbounded, sans-serif; }
+.soluk, .aciklama, .etiket { color: var(--soluk); }
+.aciklama { font-size: 13px; margin: 10px 0 0; }
+label { color: var(--yazi-2); font-size: 14px; }
+input, select { background: #0f0e13; color: var(--yazi); border: 1px solid var(--cizgi); border-radius: 9px; padding: 10px 12px; font: inherit; min-height: 44px; }
+input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--lavanta); outline-offset: 2px; }
+.btn { background: var(--mor); color: #fff; border: 0; border-radius: 9px; padding: 0 20px; min-height: 44px; font: 600 15px Onest, sans-serif; cursor: pointer; }
+.btn[aria-busy="true"] { opacity: .7; cursor: progress; }
+.mesaj { min-height: 1.4em; margin: 6px 0 0; color: var(--hata); font-size: 14px; }
+.suzgec { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-bottom: 8px; }
+.suzgec label { display: grid; gap: 4px; }
+.hizli { display: flex; gap: 6px; }
+.hizli button { background: var(--yuzey); color: var(--yazi-2); border: 1px solid var(--cizgi); border-radius: 8px; padding: 0 12px; min-height: 44px; font: inherit; cursor: pointer; }
+.kartlar { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 16px; margin: 8px 0 16px; }
+.olcu h2, .grafik-ust h2 { margin: 0; font-size: 15px; font-weight: 600; color: var(--yazi-2); }
+.sayi { margin: 8px 0 0; font: 600 38px/1.1 Unbounded, sans-serif; }
+.uclu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.uclu .sayi { font-size: 30px; }
+.etiket { margin: 2px 0 0; font-size: 13px; }
+.grafik-ust { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.lejant { display: flex; gap: 16px; list-style: none; margin: 0; padding: 0; font-size: 13px; color: var(--yazi-2); }
+.lejant i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+.s-indirme { background: var(--mavi); } .s-ilk { background: var(--yesil); } .s-aktif { background: var(--lavanta); }
+.grafik { margin-top: 14px; min-height: 240px; }
+.grafik svg { width: 100%; height: 260px; display: block; }
+.bos { display: grid; place-items: center; height: 240px; color: var(--soluk); text-align: center; }
+.tablo-kap { margin-top: 14px; }
+.tablo-kap summary { cursor: pointer; color: var(--yazi-2); }
+table { width: 100%; border-collapse: collapse; margin-top: 10px; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--cizgi); }
+th:first-child, td:first-child { text-align: left; }
+@media (max-width: 860px) { .kartlar { grid-template-columns: 1fr 1fr; } .genis { grid-column: 1 / -1; } }
+@media (max-width: 520px) { .kartlar { grid-template-columns: 1fr; } .ust { padding: 0 16px; } .baslik { display: none; } }

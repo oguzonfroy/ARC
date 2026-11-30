@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://vzibpccxwknhakzgmxfy.supabase.co; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'">
+<meta name="referrer" content="no-referrer">
+<title>ARC istatistikleri · Yönetim</title>
+<link rel="icon" href="../arc.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Onest:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="arc-pil.css">
+</head>
+<body>
+<header class="ust">
+  <span class="logo">ARC<i></i></span>
+  <span class="ayir"></span>
+  <span class="baslik">Pil izleyici istatistikleri</span>
+  <button class="cikis gizli" id="cikis" type="button">Anahtarı unut</button>
+</header>
+
+<main>
+  <form id="giris" class="kart giris" autocomplete="off">
+    <h1>Yönetici girişi</h1>
+    <p class="soluk">Bu ekranı yalnız yönetici anahtarı olanlar görebilir. Anahtar sunucuda doğrulanır ve yalnız bu sekmede tutulur.</p>
+    <label for="anahtar">Yönetici anahtarı</label>
+    <input id="anahtar" type="password" required autocomplete="off" spellcheck="false">
+    <button class="btn" id="gir" type="submit">Göster</button>
+    <p class="mesaj" id="giris-mesaj" role="alert"></p>
+  </form>
+
+  <section id="pano" class="gizli" aria-live="polite">
+    <form id="suzgec" class="suzgec">
+      <label>Başlangıç <input type="date" id="bas"></label>
+      <label>Bitiş <input type="date" id="bit"></label>
+      <label>Sürüm
+        <select id="surum"><option value="">Tüm sürümler</option></select>
+      </label>
+      <div class="hizli">
+        <button type="button" data-gun="7">7 gün</button>
+        <button type="button" data-gun="30">30 gün</button>
+        <button type="button" data-gun="90">90 gün</button>
+      </div>
+      <button class="btn" type="submit">Yenile</button>
+    </form>
+    <p class="mesaj" id="pano-mesaj" role="alert"></p>
+
+    <div class="kartlar">
+      <article class="kart olcu">
+        <h2>Başlatılan indirmeler</h2>
+        <p class="sayi" id="k-indirme">—</p>
+        <p class="aciklama">Sitedeki kurulum dosyasına yapılan indirme istekleri (sunucuda sayılır). Aynı kişi birden çok kez indirebilir; kişi ya da kurulum sayısı değildir.</p>
+      </article>
+      <article class="kart olcu">
+        <h2>İlk açılışlar</h2>
+        <p class="sayi" id="k-ilk">—</p>
+        <p class="aciklama">Kullanım istatistiği açık kurulumların ilk başarılı açılışı; kurulum başına bir kez.</p>
+      </article>
+      <article class="kart olcu genis">
+        <h2>Aktif kurulumlar</h2>
+        <div class="uclu">
+          <div><p class="sayi" id="k-a1">—</p><p class="etiket">Son 1 gün</p></div>
+          <div><p class="sayi" id="k-a7">—</p><p class="etiket">Son 7 gün</p></div>
+          <div><p class="sayi" id="k-a30">—</p><p class="etiket">Son 30 gün</p></div>
+        </div>
+        <p class="aciklama">Bitiş gününe göre, ARC'yi çalıştıran farklı kurulumlar (panel kapalı, saatin yanında çalışanlar dahil). Dönem sayısı günlük sayıların toplamı değildir.</p>
+      </article>
+    </div>
+
+    <article class="kart">
+      <div class="grafik-ust">
+        <h2>Günlük</h2>
+        <ul class="lejant">
+          <li><i class="s-indirme"></i>İndirme</li>
+          <li><i class="s-ilk"></i>İlk açılış</li>
+          <li><i class="s-aktif"></i>Aktif kurulum</li>
+        </ul>
+      </div>
+      <div id="grafik" class="grafik" role="img" aria-label="Günlük indirme, ilk açılış ve aktif kurulum grafiği"></div>
+      <details class="tablo-kap">
+        <summary>Tablo olarak göster</summary>
+        <table><thead><tr><th>Gün</th><th>İndirme</th><th>İlk açılış</th><th>Aktif</th></tr></thead><tbody id="tablo"></tbody></table>
+      </details>
+    </article>
+  </section>
+</main>
+<script src="arc-pil.js"></script>
+</body>
+</html>

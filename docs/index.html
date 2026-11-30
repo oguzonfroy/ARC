@@ -13,6 +13,7 @@
 <link rel="icon" type="image/png" href="arc.png"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="arc-pil/vitrin.css">
 <style>
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   /* Layout: a dark "night lake" page. Hero pairs the pitch with a live replica of ARC's control panel,
@@ -1085,6 +1086,50 @@
           <p class="ss-not">Windows "bilgisayarınız korundu" derse: <b>Ek bilgi</b> → <b>Yine de çalıştır</b>. Program güvenlidir; imza sertifikası henüz alınmadı.</p>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<section id="arc-pil" class="pil-sec" aria-labelledby="pil-baslik">
+  <div class="wrap pil-grid">
+    <div class="pil-metin">
+      <div class="pil-cipler"><span class="pil-cip">YENİ</span><span class="pil-cip ok">ÜCRETSİZ</span></div>
+      <h2 id="pil-baslik">ARC</h2>
+      <p class="pil-soz">Kablosuz cihazlarının pilini saatin yanında gör.</p>
+      <p class="pil-acik">Mouse, klavye, kulaklık ve oyun kolunun pil değeri Windows saatinin yanında; uygulamayı açmana gerek yok. Cihaz ne bildiriyorsa onu gösterir.</p>
+      <div class="pil-indir">
+        <a class="btn btn-main" id="pil-indir-btn" data-urun="arc" href="arc-pil/ARC-Kurulum-0.1.0.exe" download>Windows için indir</a>
+        <small>Windows 10 / 11 · 64 bit · 4,7 MB</small>
+      </div>
+    </div>
+    <div>
+      <div class="pv-sahne" id="pv-sahne" role="group" aria-label="ARC ürün önizlemesi">
+        <div class="pv-zemin" aria-hidden="true"></div>
+        <div class="pv-gorev">
+          <div class="pv-baslat" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="pv-tepsi" role="group" aria-label="Saatin yanındaki ARC pil değerleri">
+            <button class="pv-tepsi-oge" type="button" aria-controls="pv-panel" aria-label="Mouse pil yüzde 84. Paneli aç">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6.5" y="3" width="11" height="18" rx="5.5"/><path d="M12 7v3"/></svg><span>84%</span></button>
+            <button class="pv-tepsi-oge" type="button" aria-controls="pv-panel" aria-label="Klavye pil yüzde 62. Paneli aç">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M8 14h8" stroke-linecap="round"/></svg><span>62%</span></button>
+            <button class="pv-tepsi-oge" type="button" aria-controls="pv-panel" aria-label="Kulaklık pil yüzde 47. Paneli aç">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="7" rx="1.5"/></svg><span>47%</span></button>
+            <button class="pv-tepsi-oge" type="button" aria-controls="pv-panel" aria-label="Oyun kolu pil yüzde 91. Paneli aç">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a4 4 0 0 1 3.9 3.1l1 4.6a2.5 2.5 0 0 1-4.3 2.2L15.5 15h-7l-2.1 1.9a2.5 2.5 0 0 1-4.3-2.2l1-4.6A4 4 0 0 1 7 7z"/><path d="M8 10v3M6.5 11.5h3M15.5 11h.01M17.5 12.5h.01"/></svg><span>91%</span></button>
+          </div>
+          <span class="pv-ok" aria-hidden="true">˄</span>
+          <div class="pv-saat" aria-hidden="true"><span>14:32</span><span>30.11.2026</span></div>
+        </div>
+        <div class="pv-panel-kap">
+          <div class="pv-panel" id="pv-panel">
+            <span class="pv-onizleme">Ürün önizlemesi</span>
+            <img src="arc-pil/panel.webp" width="704" height="986" alt="ARC paneli, Cihazlarım: Mouse %84, Klavye %62, Kulaklık %47, Oyun kolu %91" loading="lazy" decoding="async">
+            <button class="pv-x" type="button" aria-controls="pv-panel" aria-label="Paneli kapat: ARC saatin yanında çalışmaya devam eder"></button>
+          </div>
+        </div>
+        <p class="pv-durum" id="pv-durum" aria-live="polite"></p>
+      </div>
+      <p class="pil-ipucu"><b>X</b>'e basıp görev çubuğunda dene.</p>
     </div>
   </div>
 </section>
@@ -2397,5 +2442,6 @@
 })();
 </script>
 <script src="arc-ai.js" defer></script>
+<script src="arc-pil/vitrin.js" defer></script>
 </body>
 </html>
