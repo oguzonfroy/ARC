@@ -200,7 +200,7 @@
     <div class="arcai-ipucu" hidden>Sorun mu var? ARC AI'ye sor 💬</div>
     <div class="arcai-pencere" role="dialog" aria-label="ARC AI destek asistanı" hidden>
       <div class="arcai-bas">
-        <div class="arcai-logo"><img src="arc.png" alt=""><i title="Çevrimiçi"></i></div>
+        <div class="arcai-logo"><img src="/arc.png" alt=""><i title="Çevrimiçi"></i></div>
         <div class="arcai-ad"><b>ARC AI <span>Beta</span></b><small>Akıllı Destek Asistanı</small></div>
         <button class="arcai-ikon" type="button" data-is="yeni" title="Yeni sohbet" aria-label="Yeni sohbet başlat">${IKON.yeni}</button>
         <button class="arcai-ikon" type="button" data-is="kapat" title="Kapat" aria-label="Sohbeti kapat">${IKON.kapat}</button>
@@ -224,7 +224,7 @@
     const el = document.createElement('div');
     el.className = 'arcai-m' + (m.rol === 'kullanici' ? ' ben' : '');
     if (!anim) el.style.animation = 'none';
-    const av = m.rol === 'kullanici' ? `<div class="arcai-av">${SVG('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>')}</div>` : '<div class="arcai-av"><img src="arc.png" alt=""></div>';
+    const av = m.rol === 'kullanici' ? `<div class="arcai-av">${SVG('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>')}</div>` : '<div class="arcai-av"><img src="/arc.png" alt=""></div>';
     const alt = m.rol === 'kullanici'
       ? `<span>${esc(saat(m.t))}</span>${IKON.tamam}`
       : `<span>${esc(saat(m.t))}</span><button class="arcai-kopya" type="button" title="Kopyala" aria-label="Mesajı kopyala">${IKON.kopya}</button>`;
@@ -287,7 +287,7 @@
     akis.appendChild(mesajEl(ben));
     const yaziyor = document.createElement('div');
     yaziyor.className = 'arcai-m';
-    yaziyor.innerHTML = '<div class="arcai-av"><img src="arc.png" alt=""></div><div class="arcai-kutu" aria-label="ARC AI yazıyor"><span class="arcai-yaziyor"><i></i><i></i><i></i></span></div>';
+    yaziyor.innerHTML = '<div class="arcai-av"><img src="/arc.png" alt=""></div><div class="arcai-kutu" aria-label="ARC AI yazıyor"><span class="arcai-yaziyor"><i></i><i></i><i></i></span></div>';
     akis.appendChild(yaziyor); asagi();
 
     let cevap, discord = false;
@@ -342,5 +342,4 @@
   ypIzle();
 
   if (oku(ACIK) === '1') ac();
-  else if (!oku(KAYIT)) setTimeout(() => { if (pencere.hidden) { ipucu.hidden = false; setTimeout(() => { ipucu.hidden = true; }, 9000); } }, 4000);
 })();
