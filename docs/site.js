@@ -210,6 +210,16 @@
       const o = oturum();
       // süresi dolmuş oturumu giriş sayfası yeniler ve buraya geri döner
       if (!o || (o.expires_at && o.expires_at * 1000 < Date.now() + 30000)) { location.href = girise(); return; }
+      if (a.dataset.urun === 'translate') {
+        if (a.dataset.bekle) return; a.dataset.bekle = '1';
+        try {
+          const r = await fetch(`${SB}/functions/v1/arc-translate`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: ANAHTAR, Authorization: 'Bearer ' + o.access_token }, body: '{"tur":"indir"}' });
+          if (r.status === 401) { location.href = girise(); return; }
+          const j = await r.json(); if (j.durum === 'ok') location.href = j.url;
+          else metin(a, { yavas: 'İndirme sınırına ulaştın, yarın dene', engelli: 'Hesabın engellenmiş', kapali: 'Yakında' }[j.durum] || 'Şu an indirilemiyor');
+        } catch { metin(a, 'Bağlantı kurulamadı, tekrar dene'); } finally { delete a.dataset.bekle; }
+        return;
+      }
       const adres = a.dataset.adres || SABIT[a.dataset.urun]; if (!adres || a.dataset.bekle) return;
       a.dataset.bekle = '1';
       try {
