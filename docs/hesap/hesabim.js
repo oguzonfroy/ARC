@@ -15,8 +15,8 @@
   const ozetYaz = () => { try { localStorage.setItem('arc_hesap_ozet', JSON.stringify({ ad: p.ad || '', avatar: p.avatar_url || '' })); } catch {} };
   const basHarf = () => (p.ad || kullanici.email || '?').trim().charAt(0).toLocaleUpperCase('tr-TR');
 
-  // ---- Sekmeler (adres #guvenlik / #discord ile açılabilir) ----
-  const SEKME = ['profil', 'guvenlik', 'discord'];
+  // ---- Sekmeler (adres #ucretsiz / #guvenlik / #discord ile açılabilir) ----
+  const SEKME = ['profil', 'ucretsiz', 'guvenlik', 'discord'];
   function sekmeAc(ad, odakla) {
     if (!SEKME.includes(ad)) ad = 'profil';
     for (const s of SEKME) {
@@ -36,7 +36,10 @@
     else if (e.key === 'Home') { e.preventDefault(); sekmeAc(SEKME[0], true); }
     else if (e.key === 'End') { e.preventDefault(); sekmeAc(SEKME[SEKME.length - 1], true); }
   });
-  sekmeAc(location.hash.slice(1));
+  // girişe gidip dönerken seçilen bölüm kaybolmasın
+  let ilkSekme = location.hash.slice(1);
+  try { ilkSekme = SEKME.includes(ilkSekme) ? ilkSekme : sessionStorage.getItem('arc_sekme') || ''; } catch {}
+  sekmeAc(ilkSekme);
 
   // ---- Üst menü ----
   const menuKapat = () => { $('#menu').hidden = true; $('#menu-btn').setAttribute('aria-expanded', 'false'); };
@@ -92,7 +95,8 @@
 
   async function yukle() {
     const { data } = await sb.auth.getSession();
-    if (!data.session) { location.replace(`${KOK}giris.html`); return; }
+    if (!data.session) { try { if (ilkSekme) sessionStorage.setItem('arc_sekme', ilkSekme); } catch {} location.replace(`${KOK}giris.html`); return; }
+    try { sessionStorage.removeItem('arc_sekme'); } catch {}
     // Google/TikTok dönüşü buraya gelir; giriş öncesi seçilen sayfa varsa oraya git
     const d = donus.al();
     if (d) { location.replace(d); return; }

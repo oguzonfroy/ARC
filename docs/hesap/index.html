@@ -10,7 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Onest:ital,wght@0,400;0,500;0,600;0,700;1,700&family=JetBrains+Mono:wght@600&display=swap">
 <link rel="stylesheet" href="hesap.css">
-<link rel="stylesheet" href="hesabim.css">
+<link rel="stylesheet" href="hesabim.css?v=2">
+<link rel="stylesheet" href="ucretsiz.css?v=1">
 </head>
 <body>
 <header class="ust-cubuk">
@@ -34,6 +35,8 @@
   <nav class="yan" role="tablist" aria-label="Hesap bölümleri" aria-orientation="vertical">
     <button role="tab" id="sek-profil" aria-controls="pan-profil" aria-selected="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6"/></svg>Profil</button>
+    <button role="tab" id="sek-ucretsiz" class="fa-sek" aria-controls="pan-ucretsiz" aria-selected="false" tabindex="-1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>Ücretsiz</button>
     <button role="tab" id="sek-guvenlik" aria-controls="pan-guvenlik" aria-selected="false" tabindex="-1">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.3 7.5 9.5 4.4-1.2 7.5-4.9 7.5-9.5V6L12 3z"/></svg>Güvenlik</button>
     <button role="tab" id="sek-discord" aria-controls="pan-discord" aria-selected="false" tabindex="-1">
@@ -83,6 +86,32 @@
             <button type="button" class="bag gizli" id="rol-bag">Ekle</button>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <!-- ARC FREE ACCESS -->
+    <section role="tabpanel" id="pan-ucretsiz" aria-labelledby="sek-ucretsiz" hidden>
+      <div class="fa">
+        <div class="fa-bas"><h2>ARC FREE ACCESS</h2><span class="fa-durum" id="fa-durum"><i></i><span>…</span></span><p id="fa-ozet">Yükleniyor…</p></div>
+        <div class="fa-ic">
+          <div class="fa-dogrula" id="fa-dogrula" hidden>
+            <p>Ücretsiz key alabilmek için <b id="fa-eposta"></b> adresini doğrula.</p>
+            <div class="fa-dug"><button class="btn btn-ana" id="fa-kod-gonder" type="button">Doğrulama kodu gönder</button></div>
+            <form class="fa-kod" id="fa-kod-form" novalidate hidden><label class="sr" for="fa-kod">6 haneli kod</label><input id="fa-kod" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"><button class="btn btn-ana" id="fa-kod-onay" type="submit">Doğrula</button></form>
+          </div>
+          <div id="fa-govde" style="display:grid;gap:18px" hidden>
+            <div class="fa-sayaclar"><div class="fa-sayac" id="fa-kullanim"><span>Kalan kullanım süresi</span><div class="fa-saat" role="timer"><span><b class="s">00</b><small>sa</small></span><span><b class="d">00</b><small>dk</small></span><span><b class="n">00</b><small>sn</small></span></div><div class="fa-cubuk"><i></i></div></div><div class="fa-sayac" id="fa-hak"><span>Yeni ücretsiz key için kalan süre</span><div class="fa-saat" role="timer"><span><b class="s">00</b><small>sa</small></span><span><b class="d">00</b><small>dk</small></span><span><b class="n">00</b><small>sn</small></span></div><div class="fa-cubuk"><i></i></div></div></div>
+            <div class="fa-key" id="fa-key-satir" hidden><code id="fa-key"></code><button class="btn btn-hayalet" id="fa-kopyala" type="button">Kopyala</button></div>
+            <div class="fa-son" id="fa-son" role="alert" hidden></div>
+          </div>
+          <div class="fa-dug">
+            <button class="btn btn-ana" id="fa-al" type="button" hidden>Ücretsiz key oluştur</button>
+            <button class="btn btn-hayalet" id="fa-indir" type="button" hidden>ARC APP'i indir</button>
+            <a class="btn btn-hayalet" href="/lisans/">Sınırsız lisans satın al</a>
+          </div>
+          <p class="fa-not" id="fa-not"></p>
+          <p class="mesaj" id="fa-mesaj" role="status" aria-live="polite"></p>
+        </div>
       </div>
     </section>
 
@@ -138,6 +167,7 @@
 </div>
 <script src="supabase.js"></script>
 <script src="ortak.js"></script>
-<script src="hesabim.js"></script>
+<script src="hesabim.js?v=2"></script>
+<script src="ucretsiz.js?v=1"></script>
 </body>
 </html>

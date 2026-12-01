@@ -406,3 +406,14 @@ dialog::backdrop { background: rgb(4 3 8 / .74); -webkit-backdrop-filter: blur(5
   .ust .btn-ana { padding: 0 13px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* Ana sayfa: ücretsiz deneme bandı */
+.deneme { padding: 4px 0 26px; }
+.deneme-ic { position: relative; overflow: hidden; display: flex; align-items: center; gap: 18px; padding: 18px 22px; border-radius: 16px; border: 1px solid #3b2f5e; background: radial-gradient(90% 160% at 100% 0, rgb(139 92 246 / .26), transparent 60%), #0d0a15; }
+.deneme-ic > div { flex: 1; min-width: 0; }
+.deneme-ic h2 { font-size: 19px; margin: 0; }
+.deneme-ic p { margin: 4px 0 0; font-size: 14.5px; color: #b9b3c7; }
+.deneme-ic .btn { flex: none; }
+.deneme-ik { display: grid; place-items: center; width: 46px; height: 46px; flex: none; border-radius: 13px; background: rgb(139 92 246 / .18); color: #c4a8ff; }
+.deneme-ik svg { width: 24px; height: 24px; }
+@media (max-width: 640px) { .deneme-ic { flex-wrap: wrap; padding: 16px; gap: 12px; } .deneme-ic > div { flex-basis: calc(100% - 64px); } .deneme-ic .btn { width: 100%; } }
