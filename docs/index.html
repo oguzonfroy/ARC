@@ -14,7 +14,7 @@
 <script>document.documentElement.classList.add('js');(function(){var h=location.hash.slice(1),q=location.search,m={"ets2":"/urunler/ets2-auto-drive/","arcplay":"/urunler/arc-play/","fishing":"/urunler/rina-auto-fishing/","nasil":"/urunler/rina-auto-fishing/#nasil","ozellikler":"/urunler/rina-auto-fishing/","macro":"/urunler/arc-macro/","drive":"/urunler/arc-drive/","phone":"/urunler/arc-phone/","studio":"/urunler/arc-studio/","soundpad":"/urunler/universal-soundpad/","arc-pil":"/urunler/arc-pil/","indir":"/indir/","lisans":"/lisans/","satin-al":"/lisans/","iletisim":"/destek/","sss":"/destek/","yenilikler":"/yenilikler/","ucretsiz":"/indir/#ucretsiz"};if(/[?&]odeme=/.test(q))location.replace('/lisans/'+q);else if(/[?&]dc=/.test(q))location.replace('/indir/'+q);else if(Object.prototype.hasOwnProperty.call(m,h)){var u=m[h].split('#');location.replace(u[0]+q+(u[1]?'#'+u[1]:''));}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap">
-<link rel="stylesheet" href="/site.css?v=0190d4225f">
+<link rel="stylesheet" href="/site.css?v=0190d4225f"><link rel="stylesheet" href="/translate/karsilastir.css?v=2">
 </head>
 <body>
 <a class="atla" href="#icerik">İçeriğe geç</a>
@@ -50,10 +50,14 @@
   <span class="deneme-ik" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>
   <div><h2>ARC APP'i Ücretsiz Deneyin!</h2><p>Her 24 saatte bir 2 saatlik ücretsiz erişim hakkınızı alın. Süreniz, lisansınızı etkinleştirdiğiniz anda başlar.</p></div>
   <a class="btn btn-ana" href="/hesap/#ucretsiz">Ücretsiz Key Al</a></div></div></section>
-<section class="deneme" id="yeni-uygulama" aria-label="Yeni uygulamamız"><div class="sarma"><div class="deneme-ic">
-  <span class="deneme-ik" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h9M7.5 3v2c0 4-2 7-5 8.500M4.500 8.500c1 2.500 3.500 4 6 4.500M12 21l4.500-10L21 21M13.600 17.500h5.800"/></svg></span>
-  <div><h2>Yeni uygulamamız: ARC Translate</h2><p>Yabancı oyunları ekranda anında Türkçeye çevirir. Tamamen ücretsiz, çeviri bilgisayarında yapılır.</p></div>
-  <a class="btn btn-ana" href="/urunler/arc-translate/">Ücretsiz Dene</a></div></div></section>
+<section class="deneme" id="yeni-uygulama" aria-label="Yeni uygulamamız"><div class="sarma"><div class="at-bant">
+  <div class="at-bant-y"><span class="rz rz-ucretsiz">Yeni · Ücretsiz</span><h2>ARC Translate</h2><p>Yeni uygulamamız. Yabancı oyunları ekranda anında Türkçeye çevirir. Tamamen ücretsiz, çeviri bilgisayarında yapılır.</p>
+  <a class="btn btn-ana" href="/urunler/arc-translate/">Ücretsiz Dene</a><small>Çizgiyi sürükle, farkı gör.</small></div>
+  <div class="ks" id="karsilastir"><div class="ks-sahne"><img class="once" src="/gorsel/translate/rdr2.webp" alt="We ride before sunrise. If they find us here, nobody makes it home." width="1366" height="768" loading="lazy" draggable="false"><img class="sonra" src="/gorsel/translate/rdr2-tr.webp" alt="Gün doğumundan önce yola çıkıyoruz. Eğer bizi burada bulurlarsa, kimse eve ulaşamayacak." width="1366" height="768" draggable="false"><span class="ks-et sol">ORİJİNAL OYUN</span><span class="ks-et sag">ARC TRANSLATE AKTİF</span><div class="ks-cizgi"></div>
+<button class="ks-tut" type="button" role="slider" aria-label="Orijinal ve Türkçe karşılaştırması" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Orijinal yüzde 50, Türkçe yüzde 50"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></button></div>
+<div class="ks-sec" role="tablist" aria-label="Oyunlar"><button type="button" role="tab" data-s="rdr2" data-once="We ride before sunrise. If they find us here, nobody makes it home." data-sonra="Gün doğumundan önce yola çıkıyoruz. Eğer bizi burada bulurlarsa, kimse eve ulaşamayacak." aria-selected="true" tabindex="0">Red Dead Redemption 2</button><button type="button" role="tab" data-s="asker" data-once="Jae: Hey, Private Park. They want to haze the newbie pretty hard. Grab some stomach medicine and maybe some ramen for him, ya? Park: Yes, sir." data-sonra="Jae [Hey Er Park.] Acemiye oldukça sert şaka yapmak istiyorlar. Ona bir mide ilacı ve belki biraz ramen al, tamam mı? Park [Evet, efendim.]" aria-selected="false" tabindex="-1">Call of Duty: Modern Warfare 4</button></div>
+<p class="ks-not">Red Dead Redemption 2 altyazısı örnek olarak eklendi. Çeviri ve katman ARC Translate'in kendi çıktısıdır. Oyun adları sahiplerine aittir, resmi uyumluluk ya da ortaklık anlamına gelmez.</p></div>
+</div></div></section>
 <section class="katalog" id="urunler" aria-label="Ürünler"><div class="sarma">
   <div class="kat-ust"><h2>Ürünler</h2>
     <div class="suz" role="group" aria-label="Kategori"><button type="button" data-kat="hepsi" aria-pressed="true">Tümü</button><button type="button" data-kat="ets2" aria-pressed="false">ETS2 ve ATS</button><button type="button" data-kat="fivem" aria-pressed="false">FiveM</button><button type="button" data-kat="arac" aria-pressed="false">Her oyun ve masaüstü</button><button type="button" data-kat="ucretsiz" aria-pressed="false">Ücretsiz</button></div>
@@ -106,6 +110,6 @@
 </dialog>
 <aside class="cerez" id="cerez-serit" aria-label="Çerez bildirimi" hidden><p>Reklamlarımızın işe yarayıp yaramadığını ölçmek için Meta (Facebook) reklam çerezini kullanmak istiyoruz. Kabul etmezsen site aynen çalışır. <a href="/gizlilik.html#cerez">Ayrıntılar</a></p>
   <div class="sira"><button class="btn btn-ikinci btn-kucuk" id="cerez-red" type="button">Reddet</button><button class="btn btn-ana btn-kucuk" id="cerez-tamam" type="button">Kabul et</button></div></aside>
-<script src="/site-dizin.js?v=0190d4225f" defer></script><script src="/site.js?v=0190d4225f" defer></script><script src="/arc-ai.js?v=0190d4225f" defer></script>
+<script src="/site-dizin.js?v=0190d4225f" defer></script><script src="/site.js?v=0190d4225f" defer></script><script src="/translate/karsilastir.js?v=0190d4225f" defer></script><script src="/arc-ai.js?v=0190d4225f" defer></script>
 </body>
 </html>

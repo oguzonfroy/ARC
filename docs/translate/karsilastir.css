@@ -22,3 +22,7 @@
 .ks-not{text-align:center;color:#8f8aa3;font-size:12.5px;margin:6px auto 0;max-width:640px}
 @media (max-width:560px){.ks-et{font-size:10px;padding:5px 9px;top:9px}.ks-et.sol{left:9px}.ks-et.sag{right:9px}.ks-tut{width:44px;height:44px;margin:-22px 0 0 -22px}.ks-sahne{border-radius:13px}}
 @media (prefers-reduced-motion:reduce){.ks-sahne img,.ks-tut{transition:none}}
+.at-bant{display:grid;grid-template-columns:minmax(230px,.72fr) 1.6fr;gap:28px;align-items:center;padding:24px;border-radius:18px;border:1px solid #3b2f5e;background:radial-gradient(90% 140% at 100% 0,rgb(139 92 246/.26),transparent 60%),#0d0a15}
+.at-bant-y{display:flex;flex-direction:column;align-items:flex-start;gap:12px}.at-bant-y .rz{position:static}.at-bant-y h2{margin:0;font-size:clamp(24px,3vw,36px)}.at-bant-y p{margin:0;color:#b9b3c7;font-size:15.500px;line-height:1.55}.at-bant-y small{color:#8f8aa3;font-size:13px}
+.at-bant .ks{margin:0;max-width:none;min-width:0;width:100%}
+@media (max-width:860px){.at-bant{grid-template-columns:minmax(0,1fr);padding:16px;gap:16px}.at-bant-y .btn{width:100%}}
