@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://vzibpccxwknhakzgmxfy.supabase.co; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>ARC Translate'e bağlan · ARC</title>
+<link rel="icon" href="/arc.png">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(60% 60% at 15% 10%,#2a1260 0,transparent 70%),#09090f;color:#f4f2fb;font:16px/1.55 "Segoe UI",system-ui,sans-serif;padding:20px}
+main{width:100%;max-width:440px;background:#171722;border:1px solid #8b5cf659;border-radius:22px;padding:36px;text-align:center}
+img{width:76px;height:76px;border-radius:18px}h1{font-size:24px;margin:14px 0 6px}p{color:#a3a0b8;margin:0 0 18px}strong{color:#f4f2fb}
+button,a.d{display:block;width:100%;padding:14px;border-radius:12px;border:1px solid #2a2a3d;background:#1e1e2c;color:#f4f2fb;font:600 15px "Segoe UI",system-ui,sans-serif;cursor:pointer;text-decoration:none;margin-top:10px}
+button.b{background:#8b5cf6;border-color:#a78bfa}button:focus-visible,a:focus-visible{outline:2px solid #a78bfa;outline-offset:2px}button:disabled{opacity:.5}
+#mesaj{color:#fca5a5;min-height:1.5em;margin-top:14px}ul{text-align:left;color:#a3a0b8;font-size:14px;padding-left:20px;margin:0 0 14px}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <img src="/arc.png" alt="">
+  <h1>ARC Translate'e bağlan</h1>
+  <div id="onay" hidden>
+    <p>Bu bilgisayardaki <strong>ARC Translate</strong>, <strong id="kim"></strong> hesabınla giriş yapmak istiyor.</p>
+    <ul><li>Görünen adın, e-postan ve profil fotoğrafın uygulamada gösterilir.</li><li>Şifren uygulamayla paylaşılmaz.</li></ul>
+    <button class="b" id="izin">Bağlan</button>
+    <button id="ret">Vazgeç</button>
+    <a class="d" id="baska" href="#">Başka hesapla giriş yap</a>
+  </div>
+  <p id="bekle">Hesabın denetleniyor…</p>
+  <div id="mesaj" role="alert"></div>
+</main>
+<script src="/hesap/supabase.js"></script>
+<script src="/hesap/ortak.js"></script>
+<script src="baglan.js"></script>
+</body>
+</html>
