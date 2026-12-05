@@ -1,0 +1,1 @@
+document.querySelectorAll('[data-account-tab]').forEach(button=>button.addEventListener('click',()=>document.getElementById('sek-'+button.dataset.accountTab).click()));
