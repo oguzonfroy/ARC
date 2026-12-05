@@ -16,7 +16,7 @@
   const basHarf = () => (p.ad || kullanici.email || '?').trim().charAt(0).toLocaleUpperCase('tr-TR');
 
   // ---- Sekmeler (adres #ucretsiz / #guvenlik / #discord ile açılabilir) ----
-  const SEKME = ['profil', 'ucretsiz', 'guvenlik', 'discord'];
+  const SEKME = ['profil', 'uygulamalar', 'ucretsiz', 'guvenlik', 'discord'];
   function sekmeAc(ad, odakla) {
     if (!SEKME.includes(ad)) ad = 'profil';
     for (const s of SEKME) {

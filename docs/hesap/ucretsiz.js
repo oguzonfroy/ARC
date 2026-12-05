@@ -13,7 +13,7 @@
     mail_hatasi: 'E-posta gönderilemedi. Biraz sonra tekrar dene.', giris_gerekli: 'Oturumun kapanmış. Yeniden giriş yap.',
   };
   const BITTI = 'Ücretsiz kullanım süreniz sona erdi. ARC APP\'i kesintisiz kullanmaya devam etmek için sınırsız lisans satın alabilir veya bir sonraki ücretsiz erişim hakkınızı bekleyebilirsiniz.';
-  let d = null, alindi = 0, kodAcik = false, yenileniyor = false;
+  let d = null, alindi = 0, kodAcik = false, yenileniyor = false, otoDenendi = false;
 
   const simdi = () => Date.parse(d.now) + (performance.now() - alindi);
   const kalan = (z) => (z ? Math.max(0, Date.parse(z) - simdi()) : 0);
@@ -76,10 +76,18 @@
     const { data, error } = await sb.rpc('ucretsiz_durum');
     if (error) { if (!d) soyle(turkce(error), 'hata'); }
     else if (!al(data)) soyle(HATA[data?.status] || 'Bir şeyler ters gitti.', 'hata');
+    else otoKey();
     // sunucu saniye yuvarlamasıyla hâlâ "dolmadı" diyebilir: art arda istek atma
     setTimeout(() => { yenileniyor = false; }, 3000);
   }
 
+  // Kullanılabilir key yoksa ve sunucu izin veriyorsa key'i kendiliğinden hazırla (sayfa başına bir kez).
+  // Aynı ucretsiz_key_al çağrısı: süre ve 24 saat kuralı sunucuda; süre keyi ARC APP'te etkinleştirince başlar.
+  function otoKey() {
+    const k = d.key, kullanilir = k && (k.durum === 'bekliyor' || k.durum === 'aktif');
+    if (!d || $('#pan-ucretsiz').hidden || otoDenendi || kullanilir || !(d.acik && d.dogrulandi && !d.engelli && !d.sonraki_hak)) return;
+    otoDenendi = true; $('#fa-al').click();
+  }
   $('#fa-al').onclick = async () => {
     const b = $('#fa-al');
     mesgul(b, true, 'Oluşturuluyor…'); soyle('');
@@ -126,7 +134,7 @@
     const { data, error } = await sb.rpc('ucretsiz_kod_dogrula', { p_kod: kod });
     mesgul(b, false);
     if (error) { soyle(turkce(error), 'hata'); return; }
-    if (data.status === 'ok') { kodAcik = false; $('#fa-kod').value = ''; al(data.panel); soyle('E-posta adresin doğrulandı. Şimdi keyini oluşturabilirsin.', 'ok'); }
+    if (data.status === 'ok') { kodAcik = false; $('#fa-kod').value = ''; al(data.panel); soyle('E-posta adresin doğrulandı. Keyin hazırlanıyor…', 'ok'); otoKey(); }
     else soyle(HATA[data.status] || 'Bir şeyler ters gitti.', 'hata');
   };
 
@@ -136,6 +144,7 @@
     setInterval(() => { if (d && !$('#pan-ucretsiz').hidden) sayaclar(); }, 1000);
     // başka sekme/cihazda ya da ARC APP'te değişen durum: sayfaya dönünce ve dakikada bir tazele
     document.addEventListener('visibilitychange', () => { if (!document.hidden) yenile(); });
+    new MutationObserver(() => otoKey()).observe($('#pan-ucretsiz'), { attributes: true, attributeFilter: ['hidden'] });
     setInterval(() => { if (!document.hidden && !$('#pan-ucretsiz').hidden) yenile(); }, 60000);
   });
 })();

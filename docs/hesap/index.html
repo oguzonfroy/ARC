@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Onest:ital,wght@0,400;0,500;0,600;0,700;1,700&family=JetBrains+Mono:wght@600&display=swap">
 <link rel="stylesheet" href="hesap.css">
 <link rel="stylesheet" href="hesabim.css?v=2">
-<link rel="stylesheet" href="ucretsiz.css?v=1">
+<link rel="stylesheet" href="ucretsiz.css?v=2">
 </head>
 <body>
 <header class="ust-cubuk">
@@ -35,8 +35,10 @@
   <nav class="yan" role="tablist" aria-label="Hesap bölümleri" aria-orientation="vertical">
     <button role="tab" id="sek-profil" aria-controls="pan-profil" aria-selected="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6"/></svg>Profil</button>
+    <button role="tab" id="sek-uygulamalar" aria-controls="pan-uygulamalar" aria-selected="false" tabindex="-1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>Uygulamalarım</button>
     <button role="tab" id="sek-ucretsiz" class="fa-sek" aria-controls="pan-ucretsiz" aria-selected="false" tabindex="-1">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>Ücretsiz</button>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>Free Access</button>
     <button role="tab" id="sek-guvenlik" aria-controls="pan-guvenlik" aria-selected="false" tabindex="-1">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.3 7.5 9.5 4.4-1.2 7.5-4.9 7.5-9.5V6L12 3z"/></svg>Güvenlik</button>
     <button role="tab" id="sek-discord" aria-controls="pan-discord" aria-selected="false" tabindex="-1">
@@ -89,10 +91,34 @@
       </div>
     </section>
 
+    <!-- UYGULAMALARIM -->
+    <section role="tabpanel" id="pan-uygulamalar" aria-labelledby="sek-uygulamalar" hidden>
+      <div class="kart panel-kart erisim-ozet">
+        <h2>Erişimlerin</h2>
+        <p class="alt-yazi">Ücretsiz hesabınla neler kullanabileceğin. Ücretsiz uygulamalar ile Free Access ayrı şeylerdir.</p>
+        <hr>
+        <div class="eo-satir"><span class="eo-rz yesil">TAMAMEN ÜCRETSİZ</span><div><b>Ücretsiz uygulamalar</b><p>Süre sınırı yok, key gerekmez. Hesabınla giriş yapmış olman yeter.</p></div></div>
+        <div class="eo-satir"><span class="eo-rz mavi">FREE ACCESS</span><div><b>ARC APP Premium, her 24 saatte 2 saat</b><p>Hesabındaki keyle. <button type="button" class="bag" id="eo-fa">Free Access durumunu gör</button></p></div></div>
+        <div class="eo-satir"><span class="eo-rz mor">PREMIUM</span><div><b>ARC APP lisansı</b><p>Satın aldıysan anahtarın e-postanda. <a class="bag" href="/indir/#premium">Anahtarınla indir</a> · <a class="bag" href="/lisans/">Premium satın al</a></p></div></div>
+      </div>
+      <div class="kart panel-kart" style="margin-top:22px">
+        <h2>Ücretsiz uygulamalar</h2>
+        <p class="alt-yazi">Ürün sayfasında <b>Ücretsiz İndir</b>'e bas; giriş yaptığın için hemen iner.</p>
+        <hr>
+        <div class="uyg-liste"><a href="/urunler/arc-translate/"><img src="/gorsel/arc-translate-kart.webp" alt="" width="40" height="40"><span><b>ARC Translate</b><small>Oyunları ekranda Türkçeye çevirir</small></span><span class="git">İndir</span></a><a href="/urunler/arc-studio/"><img src="/gorsel/arc-studio-kart.webp" alt="" width="40" height="40"><span><b>ARC Studio</b><small>Oyun videonu dikeye çevir</small></span><span class="git">İndir</span></a><a href="/urunler/universal-soundpad/"><img src="/gorsel/universal-soundpad-kart.webp" alt="" width="40" height="40"><span><b>Universal Soundpad</b><small>Ses efektlerini mikrofona çal</small></span><span class="git">İndir</span></a><a href="/urunler/arc-pil/"><img src="/gorsel/arc-pil-kart.webp" alt="" width="40" height="40"><span><b>ARC Pil İzleyici</b><small>Cihaz pilleri saatin yanında</small></span><span class="git">İndir</span></a><a href="/urunler/arc-reels/"><img src="/gorsel/arc-reels-kart.webp" alt="" width="40" height="40"><span><b>ARC Reels</b><small>Android · test</small></span><span class="git">İndir</span></a></div>
+      </div>
+      <div class="kart panel-kart" style="margin-top:22px">
+        <h2>Teknik destek</h2>
+        <p class="alt-yazi">Kurulumda takılırsan önce destek sayfasına bak, bulamazsan Discord'dan yaz.</p>
+        <hr>
+        <div class="dugmeler"><a class="btn btn-hayalet" href="/destek/">Destek sayfası</a><a class="btn btn-hayalet" href="https://discord.gg/n9tyDcqwbA" target="_blank" rel="noopener">Discord</a></div>
+      </div>
+    </section>
+
     <!-- ARC FREE ACCESS -->
     <section role="tabpanel" id="pan-ucretsiz" aria-labelledby="sek-ucretsiz" hidden>
       <div class="fa">
-        <div class="fa-bas"><h2>ARC FREE ACCESS</h2><span class="fa-durum" id="fa-durum"><i></i><span>…</span></span><p id="fa-ozet">Yükleniyor…</p></div>
+        <div class="fa-bas"><h2>ARC FREE ACCESS</h2><p class="fa-ayrim">Yalnız ARC APP Premium için. Ücretsiz uygulamalar (ARC Translate, ARC Studio, Soundpad, Pil İzleyici, Reels) key istemez.</p><span class="fa-durum" id="fa-durum"><i></i><span>…</span></span><p id="fa-ozet">Yükleniyor…</p></div>
         <div class="fa-ic">
           <div class="fa-dogrula" id="fa-dogrula" hidden>
             <p>Ücretsiz key alabilmek için <b id="fa-eposta"></b> adresini doğrula.</p>
@@ -105,7 +131,7 @@
             <div class="fa-son" id="fa-son" role="alert" hidden></div>
           </div>
           <div class="fa-dug">
-            <button class="btn btn-ana" id="fa-al" type="button" hidden>Ücretsiz key oluştur</button>
+            <button class="btn btn-ana" id="fa-al" type="button" hidden>Keyimi hazırla</button>
             <button class="btn btn-hayalet" id="fa-indir" type="button" hidden>ARC APP'i indir</button>
             <a class="btn btn-hayalet" href="/lisans/">Sınırsız lisans satın al</a>
           </div>
@@ -167,7 +193,8 @@
 </div>
 <script src="supabase.js"></script>
 <script src="ortak.js"></script>
-<script src="hesabim.js?v=2"></script>
-<script src="ucretsiz.js?v=1"></script>
+<script src="hesabim.js?v=3"></script>
+<script src="ucretsiz.js?v=3"></script>
+<script src="uygulamalar.js?v=1"></script>
 </body>
 </html>

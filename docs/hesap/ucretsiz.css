@@ -44,3 +44,22 @@
   .fa-key { flex-direction: column; align-items: stretch; padding: 14px; text-align: center; }
 }
 @media (max-width: 480px) { .yan { gap: 2px; padding: 8px 6px; } .yan button { flex: 1 1 auto; padding: 0 6px; font-size: 15px; } .yan button svg { display: none; } }
+
+/* Uygulamalarım sekmesi ve erişim ayrımı (2026-12-05) */
+.fa-ayrim { margin: 6px 0 0; font-size: 14px; color: #93c5fd; }
+.erisim-ozet .eo-satir { display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-top: 1px solid rgb(255 255 255 / .06); }
+.erisim-ozet .eo-satir:first-of-type { border-top: 0; }
+.eo-satir b { display: block; } .eo-satir p { margin: 2px 0 0; font-size: 14.5px; color: #a59dbd; }
+.eo-rz { flex: none; width: 140px; text-align: center; padding: 5px 9px; border-radius: 7px; font: 700 11px/1.2 "Onest", system-ui, sans-serif; letter-spacing: .06em; }
+.eo-rz.yesil { color: #86efac; background: rgb(34 197 94 / .12); border: 1px solid rgb(34 197 94 / .35); }
+.eo-rz.mavi { color: #93c5fd; background: rgb(59 130 246 / .12); border: 1px solid rgb(59 130 246 / .35); }
+.eo-rz.mor { color: #c4a8ff; background: rgb(139 92 246 / .14); border: 1px solid rgb(139 92 246 / .4); }
+.eo-satir .bag { background: none; border: 0; padding: 0; font: inherit; color: #c4a8ff; font-weight: 600; cursor: pointer; text-decoration: none; }
+.eo-satir .bag:hover { text-decoration: underline; }
+.uyg-liste { display: grid; gap: 8px; }
+.uyg-liste a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid rgb(255 255 255 / .08); border-radius: 12px; text-decoration: none; color: inherit; min-height: 48px; }
+.uyg-liste a:hover { border-color: rgb(34 197 94 / .45); }
+.uyg-liste img { width: 40px; height: 40px; border-radius: 10px; }
+.uyg-liste span { display: grid; flex: 1; } .uyg-liste small { color: #a59dbd; font-size: 13.5px; }
+.uyg-liste .git { flex: none; display: inline; color: #86efac; font-weight: 600; font-size: 14px; }
+@media (max-width: 560px) { .erisim-ozet .eo-satir { flex-direction: column; gap: 8px; } }

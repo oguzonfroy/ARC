@@ -11,12 +11,7 @@
   $$('dialog').forEach((d) => d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-dkapat]')) dialogKapat(d); }));
 
   /* ---- ürün menüsü ---- */
-  const megaBtn = $('#mega-btn'), mega = $('#mega');
-  const megaAyar = (ac) => { mega.hidden = !ac; megaBtn.setAttribute('aria-expanded', String(ac)); };
-  megaBtn.addEventListener('click', () => megaAyar(mega.hidden));
-  document.addEventListener('click', (e) => { if (!mega.hidden && !e.target.closest('#mega, #mega-btn')) megaAyar(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !mega.hidden) { megaAyar(false); megaBtn.focus(); } });
-  mega.addEventListener('focusout', (e) => { if (e.relatedTarget && !e.relatedTarget.closest('#mega, #mega-btn')) megaAyar(false); });
+  const megaAyar = () => {}; // eski ürün menüsü kaldırıldı; ürünler erişim türüne göre menüde ve katalogda
   const menu = $('#menu');
   $('#menu-btn').addEventListener('click', () => dialogAc(menu));
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) dialogKapat(menu); });
@@ -69,7 +64,7 @@
     const suz = () => {
       const q = sade(kutu.value.trim()); let n = 0;
       kartlar.forEach((k) => {
-        const t = (kat === 'hepsi' || k.dataset.kat.split(' ').includes(kat)) && (!q || sade(k.textContent).includes(q));
+        const t = (kat === 'hepsi' || k.dataset.kat.split(' ').includes(kat)) && (!q || sade(['.kart-ust', '.kart-k', '.rozetler'].map((c) => $(c, k)?.textContent || '').join(' ')).includes(q));
         k.hidden = !t; n += t;
       });
       bos.hidden = n > 0;
@@ -77,7 +72,8 @@
     const katSec = (v) => { kat = v; dugmeler.forEach((d) => d.setAttribute('aria-pressed', String(d.dataset.kat === v))); suz(); };
     dugmeler.forEach((b) => b.addEventListener('click', () => katSec(b.dataset.kat)));
     kutu.addEventListener('input', suz);
-    const ilk = new URLSearchParams(location.search).get('kategori');
+    // eski bağlantılar: ?kategori=arac (Her oyun ve masaüstü) artık "Masaüstü"
+    let ilk = new URLSearchParams(location.search).get('kategori'); if (ilk === 'arac') ilk = 'masaustu';
     if (ilk && dugmeler.some((d) => d.dataset.kat === ilk)) katSec(ilk);
 
     const sahne = $('#sahne');
@@ -129,7 +125,17 @@
     const donus = '?donus=' + encodeURIComponent(location.pathname);
     let oturum = null, ozet = {};
     try { oturum = JSON.parse(oku('sb-vzibpccxwknhakzgmxfy-auth-token') || 'null'); ozet = JSON.parse(oku('arc_hesap_ozet') || '{}') || {}; } catch {}
-    if (!oturum || !oturum.user) { btn.href = mob.href = '/hesap/giris.html' + donus; return; }
+    const kayitDonus = (h) => h + (h.includes('donus=') ? '' : '&donus=' + encodeURIComponent(location.pathname));
+    if (!oturum || !oturum.user) {
+      btn.href = mob.href = '/hesap/giris.html' + donus;
+      $$('#kayit-btn, #kayit-mob').forEach((a) => { a.href = kayitDonus(a.getAttribute('href')); });
+      // girişsizken yalnız hesap gerektiren düğmeler kayda gider
+      $$('[data-girissiz]').forEach((a) => { a.href = a.dataset.girissiz; if (a.dataset.girissizYazi) a.lastChild.textContent = a.dataset.girissizYazi; });
+      return;
+    }
+    // girişliyken "Hesap oluştur" düğmeleri anlamsız: yerine hesaptaki karşılığı
+    $$('#kayit-btn, #kayit-mob, [data-girisli-gizle]').forEach((a) => { a.hidden = true; });
+    $$('[data-girisli]').forEach((a) => { a.href = a.dataset.girisli; if (a.dataset.girisliYazi) a.lastChild.textContent = a.dataset.girisliYazi; });
     const m = oturum.user.user_metadata || {}, ad = ozet.ad || m.ad || m.full_name || m.name || '';
     const foto = ozet.avatar !== undefined ? ozet.avatar : (m.avatar_url || m.picture || '');
     btn.href = mob.href = '/hesap/'; mob.firstChild.textContent = 'Hesabım'; btn.textContent = '';
@@ -138,7 +144,21 @@
     else { const h = document.createElement('span'); h.textContent = (ad || '?').charAt(0).toLocaleUpperCase('tr-TR'); av.append(h); }
     const r = document.createElement('img'); r.className = 'r'; r.src = '/sybv-rozet.webp'; r.alt = 'SYBV'; av.append(r);
     btn.append(av, document.createTextNode('Hesabım'));
+    // erişim durumu: Free Access keyinin gerçek durumu (sunucudan; 60 sn önbellek). Hata olursa yalnız "Ücretsiz üye".
+    const cip = document.createElement('small'); cip.className = 'erisim-cip'; cip.textContent = 'Ücretsiz üye'; btn.append(cip);
+    const cipYaz = (d) => {
+      const k = d && d.key, dk = (z) => Math.max(0, Math.round((Date.parse(z) - Date.parse(d.now)) / 60000));
+      if (k && k.durum === 'aktif' && k.bitis) { const m = dk(k.bitis); cip.textContent = `Free Access · ${m >= 60 ? Math.floor(m / 60) + ' sa ' : ''}${m % 60} dk`; cip.classList.add('fa'); }
+      else if (k && k.durum === 'bekliyor') { cip.textContent = 'Free Access hazır'; cip.classList.add('fa'); }
+    };
+    let on = null; try { on = JSON.parse(sessionStorage.getItem('arc_fa_ozet') || 'null'); } catch {}
+    if (on && Date.now() - on.t < 60000) cipYaz(on.d);
+    else if (oturum.access_token && !(oturum.expires_at && oturum.expires_at * 1000 < Date.now())) fetch(`${SB}/rest/v1/rpc/ucretsiz_durum`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: ANAHTAR, Authorization: 'Bearer ' + oturum.access_token }, body: '{}' })
+      .then((r) => (r.ok ? r.json() : null)).then((d) => { if (d && d.now) { cipYaz(d); try { sessionStorage.setItem('arc_fa_ozet', JSON.stringify({ t: Date.now(), d })); } catch {} } }).catch(() => {});
   })();
+
+  // Discord botu / lisans bağlantıları /indir/?dc=… ile gelir: Premium bölümüne in
+  if (location.pathname === '/indir/' && /[?&](dc|key)=/.test(location.search)) $('#premium')?.scrollIntoView();
 
   /* ---- kopyala ---- */
   $$('[data-kopya]').forEach((b) => b.addEventListener('click', () => {
@@ -200,21 +220,32 @@
     // latest.json gelmeden basılırsa son bilinen sürüm iner
     const SABIT = { arc: '/arc-pil/ARC-Kurulum-0.1.1.exe', studio: 'https://github.com/oguzonfroy/ARC/releases/download/studio-v0.1.6/ARC-Studio-Setup-0.1.6.exe',
       soundpad: 'https://github.com/oguzonfroy/ARC/releases/download/soundpad-v1.0.1/UniversalSoundpad-Setup-1.0.1.exe' };
-    const girise = () => '/hesap/giris.html?donus=' + encodeURIComponent(location.pathname + location.search);
+    const girise = (urun) => { const u = new URL(location.href); if (urun) u.searchParams.set('indir', urun); return '/hesap/giris.html?donus=' + encodeURIComponent(u.pathname + u.search); };
     const oturum = () => { try { const o = JSON.parse(oku('sb-vzibpccxwknhakzgmxfy-auth-token') || 'null'); return o && o.user && o.access_token ? o : null; } catch { return null; } };
     const metin = (a, t) => { const n = [...a.childNodes].reverse().find((x) => x.nodeType === 3); if (n) n.textContent = t; };
-    dugmeler.forEach((a) => { a.href = girise(); if (oturum()) metin(a, 'Ücretsiz indir'); });
+    dugmeler.forEach((a) => { a.href = girise(a.dataset.urun); if (oturum()) metin(a, 'Ücretsiz İndir'); });
+    // girişten dönüldü (?indir=urun): o ürünün düğmesini göster; indirme kullanıcı basınca başlar
+    const geri = new URLSearchParams(location.search).get('indir');
+    if (geri && oturum()) {
+      const a = dugmeler.find((x) => x.dataset.urun === geri);
+      if (a) {
+        a.classList.add('hazir'); a.scrollIntoView({ block: 'center' }); a.focus({ preventScroll: true });
+        const n = document.createElement('p'); n.className = 'hazir-not'; n.setAttribute('role', 'status'); n.textContent = 'Giriş yapıldı. İndirmek için düğmeye bas.';
+        a.insertAdjacentElement('afterend', n);
+      }
+      const u = new URL(location.href); u.searchParams.delete('indir'); history.replaceState(null, '', u.pathname + u.search + u.hash);
+    }
     document.addEventListener('click', async (e) => {
       const a = e.target.closest && e.target.closest('a[data-uye-indir]'); if (!a) return;
       e.preventDefault();
       const o = oturum();
       // süresi dolmuş oturumu giriş sayfası yeniler ve buraya geri döner
-      if (!o || (o.expires_at && o.expires_at * 1000 < Date.now() + 30000)) { location.href = girise(); return; }
+      if (!o || (o.expires_at && o.expires_at * 1000 < Date.now() + 30000)) { location.href = girise(a.dataset.urun); return; }
       if (a.dataset.urun === 'translate') {
         if (a.dataset.bekle) return; a.dataset.bekle = '1';
         try {
           const r = await fetch(`${SB}/functions/v1/arc-translate`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: ANAHTAR, Authorization: 'Bearer ' + o.access_token }, body: '{"tur":"indir"}' });
-          if (r.status === 401) { location.href = girise(); return; }
+          if (r.status === 401) { location.href = girise(a.dataset.urun); return; }
           const j = await r.json(); if (j.durum === 'ok') location.href = j.url;
           else metin(a, { yavas: 'İndirme sınırına ulaştın, yarın dene', engelli: 'Hesabın engellenmiş', kapali: 'Yakında' }[j.durum] || 'Şu an indirilemiyor');
         } catch { metin(a, 'Bağlantı kurulamadı, tekrar dene'); } finally { delete a.dataset.bekle; }
@@ -225,7 +256,7 @@
       try {
         const r = await fetch(`${SB}/rest/v1/rpc/free_download`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: ANAHTAR, Authorization: 'Bearer ' + o.access_token },
           body: JSON.stringify({ p_product: a.dataset.urun, p_ref: document.referrer || null, p_utm: new URLSearchParams(location.search).get('utm_source') }) });
-        if (r.status === 401 || r.status === 403) { location.href = girise(); return; }
+        if (r.status === 401 || r.status === 403) { location.href = girise(a.dataset.urun); return; }
       } catch {} finally { delete a.dataset.bekle; }
       location.href = adres;
     });
