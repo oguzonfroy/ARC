@@ -608,6 +608,9 @@ dialog::backdrop { background: rgb(4 3 8 / .74); -webkit-backdrop-filter: blur(5
 .lk-adlar { margin-top: 10px; line-height: 1.75; }
 @media (max-width: 920px) { .lk-izgara.uc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 720px) { .lk-izgara, .lk-izgara.uc, .lk-liste, .lk-ceviri { grid-template-columns: minmax(0, 1fr); } .lk-ceviri div { grid-template-columns: 120px 1fr; } }
+/* Ana sayfa: ARC Translate vitrininin altında ETS2 Auto Drive (ürün sayfası üst kısmıyla aynı görünüm, 2026-12-06) */
+.ana-ad { border-bottom: 1px solid var(--line-2); }
+.ana-ad h2 { font-family: var(--display); font-size: clamp(34px, 3.8vw, 58px); line-height: 1.02; letter-spacing: -.052em; font-weight: 700; }
 /* ETS2LA tabanlı bilgisi: Auto Drive, satın alma ve indirme sayfalarında küçük satır (2026-12-06) */
 .ets2la-satir { margin-top: 12px; color: var(--mute); font-size: 13.5px; }
 .ets2la-dip { margin-top: 28px; }
