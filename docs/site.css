@@ -283,7 +283,7 @@ details b { color: var(--text); font-weight: 600; }
 
 /* alt bilgi */
 .alt-bilgi { border-top: 1px solid var(--line); padding: 44px 0 calc(40px + env(safe-area-inset-bottom, 0px)); color: var(--mute); font-size: 14.5px; }
-.alt-ic { display: grid; grid-template-columns: 1.3fr repeat(3, 1fr); gap: 32px; }
+.alt-ic { display: grid; grid-template-columns: 1.3fr repeat(4, 1fr); gap: 32px; }
 .alt-ic h3 { font: 600 14.5px/1 var(--body); letter-spacing: 0; color: var(--text); margin-bottom: 14px; }
 .alt-ic li { margin-bottom: 9px; } .alt-ic a { text-decoration: none; } .alt-ic a:hover { color: var(--text); }
 .alt-ic .marka { color: var(--text); margin-bottom: 14px; }
@@ -362,7 +362,7 @@ dialog::backdrop { background: rgb(4 3 8 / .74); -webkit-backdrop-filter: blur(5
   .benzer .izgara { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ozellikler { grid-template-columns: repeat(2, 1fr); gap: 24px 32px; }
   .uclu { grid-template-columns: 1fr; gap: 36px; }
-  .alt-ic { grid-template-columns: 1fr 1fr; }
+  .alt-ic { grid-template-columns: 1fr 1fr; } .alt-ic > div:first-child { grid-column: 1 / -1; }
   .kat-ara { margin-left: 0; flex: 1 1 100%; } .kat-ara input { width: 100%; }
   .bolum { padding-block: 48px; }
   .satin .fiyat { order: -1; }
