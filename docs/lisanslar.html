@@ -14,7 +14,7 @@
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap">
-<link rel="stylesheet" href="/site.css?v=ed6d13b4f7">
+<link rel="stylesheet" href="/site.css?v=49d816840d">
 <link rel="stylesheet" href="/arc-design.css">
 </head>
 <body>
@@ -32,29 +32,31 @@
   </div>
 </header>
 <main id="icerik">
-<div class="sarma doc-layout"><nav aria-label="Bu sayfada" class="doc-nav"><strong>Bu sayfada</strong><a href="#bolum-1">ETS2 Auto Drive nasıl geliştirildi?</a><a href="#bolum-2">ARC Studio'nun eklediği başlıca özellikler</a><a href="#bolum-3">Lisans</a></nav><article class="metin">
-<h1>Lisanslar ve teşekkür</h1>
-<h2 id="bolum-1">ETS2 Auto Drive nasıl geliştirildi?</h2>
-<p>ETS2 Auto Drive, açık kaynak <a href="https://github.com/ETS2LA" rel="noopener">ETS2LA</a> projesini temel alır.
-ARC Studio bu temelin üzerine kendi geliştirdiği özellikleri ekler, onu sürekli günceller ve ARC APP ile birlikte tek pakette sunar.
-Temel projeyi geliştiren ETS2LA ekibine ve katkıcılarına teşekkür ederiz.</p>
-<h2 id="bolum-2">ARC Studio'nun eklediği başlıca özellikler</h2>
-<ul>
-<li>Sollama, şerit seçimi ve arkadan gelen araç kontrolü gibi trafik kararları</li>
-<li>Sürüş yardımı: sürüş ayarları, direksiyon müdahalesi ve ekran uyarıları</li>
-<li>Yol çizgilerini oyunun içinde gösteren kabin ışığı katmanı</li>
-<li>Harita budama ile daha düşük bellek kullanımı</li>
-<li>Türkçe, yeniden tasarlanmış arayüz ve Gösterge ekranı</li>
-<li>Uyumlu kısayollar, performans düzeltmeleri ve ARC APP ile otomatik kurulum ve güncelleme</li>
-</ul>
-<h2 id="bolum-3">Lisans</h2>
-<p>ETS2LA tabanlı kısımlar <a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="noopener">GNU Genel Kamu Lisansı sürüm 3</a> (GPLv3) ile lisanslıdır;
-ETS2LA ve katkıcılarının telif hakları saklıdır. Lisans metni kurulum klasöründeki <code>ETS2 Auto Drive\LICENSE.txt</code> dosyasındadır.</p>
-<p>Kaynak kodu (ARC değişiklikleri dahil) kurulum klasöründeki <code>ETS2 Auto Drive\ARC-AutoDrive-Kaynak.zip</code> dosyasındadır; lisans sahipleri Discord üzerinden de talep edebilir.</p>
-<p>ARC APP ve içindeki diğer modüller ARC Studio'nun kendi programlarıdır; ETS2LA'dan bağımsızdır ve GPLv3 kapsamında değildir.</p>
-
-</article></div>
-
+<div class="sarma lisanslar">
+<div class="sayfa-bas"><h1>Lisanslar ve teşekkür</h1><p class="lead">ARC ürünlerinde kullandığımız açık kaynak projeler, lisansları ve emeği geçenler.</p></div>
+<nav class="lk-icindekiler" aria-label="Bu sayfada"><a href="#ets2-auto-drive">ETS2 Auto Drive</a><a href="#katkicilar">Geliştiriciler</a><a href="#ceviri">Çeviri ekibi</a><a href="#ucuncu-taraf">Üçüncü taraf</a><a href="#arc">ARC ürünleri</a></nav>
+<section id="ets2-auto-drive" class="lk-bolum"><h2 id="bolum-1">ETS2 Auto Drive</h2>
+<div class="lk-izgara">
+<section class="kutu lk"><h3>Temel aldığı proje</h3><p>ETS2 Auto Drive, <b>ETS2LA</b> (Euro Truck Simulator 2 Lane Assist) projesini temel alır. ETS2LA <b>ücretsiz ve açık kaynaklı</b> bir projedir; ETS2LA ekibi ve topluluğu tarafından geliştirilir.</p><ul class="lk-bag"><li>Orijinal proje: <a href="https://github.com/ETS2LA/ETS2LA" rel="noopener">github.com/ETS2LA/ETS2LA</a></li><li>Web sitesi: <a href="https://ets2la.com" rel="noopener">ets2la.com</a></li></ul></section>
+<section class="kutu lk"><h3>Lisans: GNU GPL sürüm 3</h3><p>ETS2LA uygulaması (çekirdek ve arayüz) ve ARC’ın bu uygulamadaki değişiklikleri <b>GNU Genel Kamu Lisansı sürüm 3</b> (GPLv3) ile lisanslıdır. Bu bileşenleri GPLv3 koşullarıyla kullanabilir, inceleyebilir, değiştirebilir ve yeniden dağıtabilirsin. Program <b>hiçbir garanti olmadan</b> sunulur.</p><ul class="lk-bag"><li>Lisans metni: kurulum klasöründe <code>ETS2 Auto Drive\LICENSE.txt</code></li><li><a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="noopener">gnu.org/licenses/gpl-3.0</a></li></ul></section>
+<section class="kutu lk"><h3>Kaynak kodu</h3><p>ETS2LA uygulaması ve ETS2LA’nın açık kaynak projeleri üzerinde yaptığımız <b>bütün değişikliklerin kaynak kodu</b> GPLv3 ile ücretsizdir. Kaynağı almak için ek ücret istenmez, yeniden dağıtımı kısıtlanmaz.</p><ul class="lk-bag"><li>Kurulumla gelir: <code>ETS2 Auto Drive\ARC-AutoDrive-Kaynak.zip</code></li><li>İstersen <a href="https://discord.gg/n9tyDcqwbA" rel="noopener">Discord</a> üzerinden de isteyebilirsin.</li></ul></section>
+<section class="kutu lk"><h3>Telif hakkı bildirimleri</h3><ul class="lk-telif"><li><b>ETS2LA</b> · Telif hakkı © ETS2LA geliştiricileri ve katkıcıları · GPL-3.0</li><li><b>ARC değişiklikleri</b> · Telif hakkı © 2026 ARC Studio · ETS2LA uygulamasındaki değişiklikler GPL-3.0</li><li><b>ets2la-plugin</b> · Telif hakkı © 2024 Dario Wouters · MIT</li><li><b>official-plugins</b> · Telif hakkı © 2025 ETS2LA · MIT</li></ul><p class="lk-not">Diğer bileşenlerin bildirimleri aşağıda, “Üçüncü taraf” bölümünde.</p></section>
+<section class="kutu lk genis"><h3>ARC Studio’nun geliştirmeleri</h3><p>ARC Studio bu temelin üzerine kendi özelliklerini ekler.</p><p><b>Açık kaynak (GPLv3, kaynağı ücretsiz)</b></p><ul class="lk-liste"><li>Türkçe, yeniden tasarlanmış arayüz ve Gösterge ekranı</li><li>Harita budama ile daha düşük bellek kullanımı</li><li>Uyumlu kısayollar ve performans düzeltmeleri</li></ul><p><b>Kapalı kaynak eklentiler</b> (GPLv3 kapsamında değildir, kaynağı yayımlanmaz)</p><ul class="lk-liste"><li>Sollama, şerit seçimi ve arkadan gelen araç kontrolü gibi trafik kararları: ETS2LA’nın kapalı kaynak eklentileri (Pathfinding, Lane Assist, Adaptive Cruise Control, PathLib, PIDLib), ETS2LA geliştiricisinin izniyle ARC değişiklikleriyle dağıtılır</li><li>Sürüş yardımı: sürüş ayarları, direksiyon müdahalesi, otomatik yakıt ve mola, ekran uyarıları; otobüs modu</li><li>Yol çizgilerini oyunun içinde gösteren kabin ışığı katmanı, yol okları, Discord durumu</li><li>ARC APP ile kurulum, lisans ve güncelleme</li></ul></section>
+</div></section>
+<section id="katkicilar" class="lk-bolum"><h2 id="bolum-2">Geliştiriciler ve katkıda bulunanlar</h2>
+<div class="kutu lk"><p>ETS2LA’yı <b>Tumppi066, Glas42, DylDev</b> ve yüzü aşkın katkıcı geliştirdi. Liste, ETS2LA’nın açık git geçmişinden (v2026.11.5309 sürümü) alınmıştır; çeviri otomasyonu hesapları dahil edilmemiştir.</p>
+<details class="lk-acilir"><summary>Tüm katkıcılar (98)</summary><p class="lk-adlar">Tumppi066, Glas42, DylDev, Lun, Piggywu981, Ketchup1812, Blzs2005, MRUIAW, goodnightan, Kubex70, Giangg, Cloud hayes, Tema, delilevente, Roke, ABOY, Pastel, vD, Kivanc, Wujek Władek, takedown, JimJokes, McAs13, fabbebu, Sheng Fan, cooper153826, Veqro, niicogarciia, hpfrunner, phucc, Roman Sonnik, Playzzero97, airskye1, lrnsxgod, motionzlol, Blzs, Colin Shark, Nesquik, yukkuri__aoba, Dano, DennisL, DennisLiu199, Erdosis, H4ck3r_pr0_g4m3r, Mirco141, bot_lapis, 晚安, Artyz, DeliLevente99, Drk, Leon.S, Yhuyy, bread, svllyu, Lenley, BGYdook, TheWildPlant, Zia-ullah-khan, erjulixn, hmm-kanmimimu, jakisrandom, nulijiazaizhong, techcatgato, xaevlc, SiFuMax, ImNotplying, LUCKYHEAD, Leo, The French Guy, Trevor Pilvar, YuriClone501, retroposition, scorpion7slayer, DTheIcyDragon, EndergamerMC, Max, Sta1kERR, ViSzKe, atac_helicopter, äkv, Alex cz, BigLittleDog809, Eibeluca, Flavio Giacchetti, Flyzar73, Hugo, KanapkaPL, LookAtYourSkill, Lucas Kvasir, Mehmet Akif AKKOÇ, Mr.dogo, OxoGhost, WhiteDragon, Xiang Yann, Lim, Zia Ullah Khan, kot_v_palvo, luftSvensken, maz1lovo</p></details>
+<p class="lk-not">Güncel liste: <a href="https://github.com/ETS2LA/ETS2LA/graphs/contributors" rel="noopener">ETS2LA katkıcıları</a></p></div></section>
+<section id="ceviri" class="lk-bolum"><h2 id="bolum-3">Çeviri ekibi</h2>
+<div class="kutu lk"><p><b>Translations supported by the ETS2LA translation team.</b></p><p>Auto Drive’daki ETS2LA metinlerinin çevirileri ETS2LA’nın gönüllü çevirmenlerine aittir (<a href="https://weblate.ets2la.com/projects/ets2la/" rel="noopener">ETS2LA Weblate</a>). Adlar, kurulumla gelen çeviri dosyalarında yazdığı gibidir.</p>
+<dl class="lk-ceviri"><div><dt>Almanca</dt><dd>ABOY, Max, vD</dd></div><div><dt>İspanyolca (Amerika)</dt><dd>tsumiguel, McAs13</dd></div><div><dt>Estonca</dt><dd>svllyu</dd></div><div><dt>Fince</dt><dd>Tumppi066</dd></div><div><dt>Fransızca</dt><dd>The French Guy, retroposition, Hugo</dd></div><div><dt>Hintçe (Hinglish)</dt><dd>Artyz</dd></div><div><dt>Macarca</dt><dd>H4ck3r_pr0_g4m3r, delilevente</dd></div><div><dt>Japonca</dt><dd>Pastel</dd></div><div><dt>Korece</dt><dd>bot_lapis</dd></div><div><dt>Lehçe</dt><dd>Kubex70, jakisrandom</dd></div><div><dt>Rusça</dt><dd>Tema</dd></div><div><dt>Slovakça</dt><dd>Ketchup1812</dd></div><div><dt>Tayca</dt><dd>cooper153826</dd></div><div><dt>Türkçe</dt><dd>äkv, Kivanc, Yhuyy</dd></div><div><dt>Vietnamca</dt><dd>phucc</dd></div><div><dt>Çince (Basitleştirilmiş)</dt><dd>ShengFan, goodnightan, Lun, MRUIAW, BGYdook</dd></div><div><dt>Çince (Geleneksel)</dt><dd>Lun</dd></div></dl>
+<p class="lk-not">Türkçe dosyaya ARC Studio, kendi özelliklerinin metinlerini ekledi (dosyada “ARC:” ile işaretli). ARC arayüzündeki Türkçe metinler ARC Studio’ya aittir.</p></div></section>
+<section id="ucuncu-taraf" class="lk-bolum"><h2 id="bolum-4">Üçüncü taraf bileşenler</h2>
+<div class="lk-izgara uc"><div class="kutu lk"><h3><a href="https://github.com/ETS2LA/ETS2LA" rel="noopener">ETS2LA</a></h3><p class="lk-lisans"><span class="rz">GPL-3.0</span> ETS2LA geliştiricileri ve katkıcıları</p><p>Auto Drive&#x27;ın temel aldığı sürüş altyapısı</p></div><div class="kutu lk"><h3><a href="https://github.com/sk-zk/TruckLib" rel="noopener">TruckLib</a></h3><p class="lk-lisans"><span class="rz">GPL-2.0</span> sk-zk</p><p>Oyun dosyalarını okuma ve harita verisi</p></div><div class="kutu lk"><h3><a href="https://github.com/ETS2LA/plugin" rel="noopener">ets2la-plugin</a></h3><p class="lk-lisans"><span class="rz">MIT</span> Dario Wouters, ETS2LA</p><p>Oyun içi eklenti (SDK&#x27;nın vermediği veriler). Büyük ölçüde dariowouters&#x27;ın çalışmasına dayanır; eklentinin baş bakımcısı odur.</p></div><div class="kutu lk"><h3><a href="https://github.com/fmtlib/fmt" rel="noopener">{fmt}</a></h3><p class="lk-lisans"><span class="rz">MIT</span> Victor Zverovich ve katkıcıları</p><p>ets2la-plugin içindeki biçimlendirme kitaplığı</p></div><div class="kutu lk"><h3><a href="https://github.com/truckermudgeon/scs-sdk-plugin" rel="noopener">scs-sdk-plugin</a></h3><p class="lk-lisans"><span class="rz">MIT</span> nlhans, RenCloud, truckermudgeon</p><p>Oyun telemetrisi</p></div><div class="kutu lk"><h3><a href="https://github.com/truckermudgeon/maps" rel="noopener">TruckSim Maps</a></h3><p class="lk-lisans"><span class="rz">GPL-3.0</span> truckermudgeon</p><p>Harita verisinin koordinat dönüşümü</p></div><div class="kutu lk"><h3><a href="https://github.com/commaai/openpilot" rel="noopener">openpilot</a></h3><p class="lk-lisans"><span class="rz">MIT</span> comma.ai</p><p>Uyarı sesleri</p></div><div class="kutu lk"><h3><a href="https://github.com/ETS2LA/official-plugins" rel="noopener">ETS2LA official-plugins</a></h3><p class="lk-lisans"><span class="rz">MIT</span> ETS2LA</p><p>InternalVisualization, VisualizationSockets eklentileri</p></div><div class="kutu lk"><h3><a href="https://github.com/theGodspeed1999/Manual-transmission-Plug-in/" rel="noopener">Manual Transmission</a></h3><p class="lk-lisans"><span class="rz">GPL-3.0</span> theGodspeed</p><p>Manuel vites eklentisi ve ortak kitaplığı (godspeed.shared)</p></div><div class="kutu lk"><h3>RealForceFeedback</h3><p class="lk-lisans"><span class="rz">Kapalı kaynak</span> zkhan4509</p><p>Direksiyon seti güç geri bildirimi eklentisi</p></div><div class="kutu lk"><h3><a href="https://github.com/ETS2LA/ETS2LA" rel="noopener">NuGet ve npm paketleri</a></h3><p class="lk-lisans"><span class="rz">Çeşitli</span> Her paketin kendi sahibi</p><p>Ayrıntılı liste kaynak kodundaki proje dosyalarında</p></div></div></section>
+<section id="arc" class="lk-bolum"><h2 id="bolum-5">ARC ürünleri</h2>
+<div class="kutu lk"><p>ARC APP ve içindeki diğer modüller, ARC Translate ve öteki ARC uygulamaları ARC Studio’nun kendi yazılımlarıdır; ETS2LA’dan bağımsızdır ve GPLv3 kapsamında değildir. ARC Translate’in kullandığı açık kaynak bileşenler <a href="/translate/lisanslar.html" rel="noopener">kendi sayfasında</a>.</p>
+<p>“ARC” adı ve logoları ARC Studio’ya aittir. GPLv3, bu adları ve logoları kullanma hakkı vermez (GPLv3 madde 7e); değiştirilmiş sürümler başka bir adla dağıtılmalıdır.</p></div></section>
+</div>
 </main>
 <footer class="alt-bilgi"><div class="sarma">
   <div class="alt-ic">
@@ -78,6 +80,6 @@ ETS2LA ve katkıcılarının telif hakları saklıdır. Lisans metni kurulum kla
 </dialog>
 <aside class="cerez" id="cerez-serit" aria-label="Çerez bildirimi" hidden><p>Reklamlarımızın işe yarayıp yaramadığını ölçmek için Meta (Facebook) reklam çerezini kullanmak istiyoruz. Kabul etmezsen site aynen çalışır. <a href="/gizlilik.html#cerez">Ayrıntılar</a></p>
   <div class="sira"><button class="btn btn-ikinci btn-kucuk" id="cerez-red" type="button">Reddet</button><button class="btn btn-ana btn-kucuk" id="cerez-tamam" type="button">Kabul et</button></div></aside>
-<script src="/site-dizin.js?v=ed6d13b4f7" defer></script><script src="/site.js?v=ed6d13b4f7" defer></script><script src="/arc-ai.js?v=ed6d13b4f7" defer></script>
+<script src="/site-dizin.js?v=49d816840d" defer></script><script src="/site.js?v=49d816840d" defer></script><script src="/arc-ai.js?v=49d816840d" defer></script>
 </body>
 </html>

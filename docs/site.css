@@ -576,3 +576,38 @@ dialog::backdrop { background: rgb(4 3 8 / .74); -webkit-backdrop-filter: blur(5
 }
 .mini-r { flex-direction: column; align-items: flex-end; gap: 4px; flex: none; }
 .satir b { display: inline-flex; } .satir .sayac { display: inline-block; }
+
+/* lisans atfı: Auto Drive düğmelerinin üstündeki bağlantı + Lisanslar sayfası kutuları */
+.lisanslar { padding-block: 44px 72px; }
+.lk-icindekiler { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 8px; }
+.lk-icindekiler a { padding: 7px 13px; border-radius: 10px; border: 1px solid var(--line); background: var(--deep); color: var(--mute); text-decoration: none; font-size: 14px; }
+.lk-icindekiler a:hover { color: var(--text); border-color: var(--line-2); }
+.lk-bolum { margin-top: 40px; scroll-margin-top: calc(var(--bar) + 20px); }
+.lk-bolum > h2 { font-size: 22px; margin-bottom: 16px; }
+.lk-izgara { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.lk-izgara.uc { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lk-izgara .genis { grid-column: 1 / -1; }
+.kutu.lk { gap: 12px; align-content: start; }
+.kutu.lk h3 { font-size: 16.5px; }
+.kutu.lk h3 a { color: var(--text); text-decoration: none; } .kutu.lk h3 a:hover { color: var(--lilac); }
+.kutu.lk p, .kutu.lk li, .kutu.lk dd { color: var(--mute); font-size: 15px; }
+.kutu.lk b { color: var(--text); font-weight: 600; }
+.kutu.lk a { color: var(--lilac); }
+.kutu.lk code { color: var(--text); font: 600 13px/1.4 var(--mono); overflow-wrap: anywhere; }
+.lk-bag, .lk-telif, .lk-liste { display: grid; gap: 7px; }
+.lk-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 24px; }
+.lk-bag li, .lk-liste li { padding-left: 16px; position: relative; }
+.lk-bag li::before, .lk-liste li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 2px; background: var(--violet); }
+.lk-telif li { padding: 9px 12px; border-radius: 10px; background: var(--deep-2); }
+.lk-not { font-size: 13.5px !important; }
+.lk-lisans { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lk-ceviri { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; }
+.lk-ceviri div { display: grid; grid-template-columns: 150px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.lk-ceviri dt { color: var(--text); font-weight: 600; font-size: 14.5px; }
+.lk-acilir summary { cursor: pointer; color: var(--lilac); font-weight: 600; }
+.lk-adlar { margin-top: 10px; line-height: 1.75; }
+@media (max-width: 920px) { .lk-izgara.uc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .lk-izgara, .lk-izgara.uc, .lk-liste, .lk-ceviri { grid-template-columns: minmax(0, 1fr); } .lk-ceviri div { grid-template-columns: 120px 1fr; } }
+/* ETS2LA tabanlı bilgisi: Auto Drive, satın alma ve indirme sayfalarında küçük satır (2026-12-06) */
+.ets2la-satir { margin-top: 12px; color: var(--mute); font-size: 13.5px; }
+.ets2la-dip { margin-top: 28px; }
