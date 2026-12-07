@@ -2,8 +2,8 @@
 // ödeme sonrası Shopier bu sayfaya ?odeme=ok&s=SİPARİŞ&t=TOKEN ile döner ve anahtar ekranda gösterilir.
 (() => {
   const PAY = 'https://vzibpccxwknhakzgmxfy.supabase.co/functions/v1/shopier-webhook';
-  // 2026-12-01: Shopier kapandı, satış Pazarta ürün sayfasından; key pazarta-webhook ile otomatik e-postaya gider
-  const SATIS_URUN = 'https://pazarta.com/s/arcapp/p/9fa69f627d';
+  // 2026-12-07: Shopier hesabı yeniden açıldı, satış yine Shopier ürün sayfasından; key shopier-webhook ile e-postaya gider (Pazarta bırakıldı)
+  const SATIS_URUN = 'https://www.shopier.com/ARCAPP/53465254';
   const $ = (id) => document.getElementById(id);
   const dlg = $('odeme'), satinBtn = $('satin-btn'), formEkran = $('od-form-ekran'), sonucEkran = $('od-sonuc-ekran'), sonuc = $('od-sonuc');
   const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -92,7 +92,7 @@
   };
 
   const formuAc = () => {
-    {   // satış yalnız Pazarta ürün sayfasından (site içi ödeme formu kapalı)
+    {   // satış yalnız Shopier ürün sayfasından (site içi ödeme formu kapalı)
       sonucGoster({ tur: 'bekle', baslik: "Güvenli ödeme sayfasına yönlendiriliyorsun", metin: 'Ödemeyi güvenli ödeme sayfasında yap. Anahtarın ödeme biter bitmez e-postana gelir (gereksiz klasörüne de bak).',
         butonlar: [{ yazi: "Güvenli ödemeye geç", href: SATIS_URUN, ana: true }] });
       setTimeout(() => { location.href = SATIS_URUN; }, 1600);
