@@ -1,0 +1,22 @@
+/* ARC Fleet tanıtım bandı: her sayfada üst menünün altında. Hesap sayfaları site.css yüklemediği için renkler burada sabit. */
+.fleet-bant { padding: 14px 0 6px; }
+.fleet-bant .fleet-kap { width: min(1200px, calc(100% - 40px)); margin: 0 auto; }
+.fleet-ic { position: relative; display: flex; align-items: center; gap: 22px; padding: 10px 22px 10px 10px; border: 1px solid #3a2f57; border-radius: 16px; overflow: hidden; color: #f1eefa; text-decoration: none;
+  background: radial-gradient(120% 160% at 0% 50%, rgb(139 92 246 / .28), transparent 55%), linear-gradient(90deg, #120c22, #0f0c18 60%, #160d2b); box-shadow: 0 0 0 1px rgb(139 92 246 / .12), 0 12px 40px -18px rgb(139 92 246 / .55); transition: border-color .15s, transform .15s; }
+.fleet-ic:hover { border-color: #8b5cf6; transform: translateY(-1px); }
+.fleet-ic:focus-visible { outline: 2px solid #c4a8ff; outline-offset: 3px; }
+.fleet-ic img { flex: none; width: auto; height: 118px; aspect-ratio: 1160 / 345; border-radius: 10px; display: block; }
+.fleet-metin { display: grid; gap: 4px; min-width: 0; flex: 1; }
+.fleet-yeni { justify-self: start; padding: 2px 9px; border-radius: 999px; background: #8b5cf6; color: #fff; font: 700 11px/1.6 "JetBrains Mono", monospace; letter-spacing: .08em; }
+.fleet-metin strong { font: 700 clamp(17px, 1.7vw, 22px)/1.25 Unbounded, "Onest", sans-serif; }
+.fleet-metin > span:last-child { color: #a59dbd; font: 500 14.5px/1.45 Onest, sans-serif; }
+.fleet-cta { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 12px; background: #8b5cf6; color: #fff; font: 700 15px/1 Onest, sans-serif; white-space: nowrap; }
+.fleet-ic:hover .fleet-cta { background: #7040e8; }
+@media (max-width: 900px) {
+  .fleet-ic { flex-wrap: wrap; padding: 10px; gap: 12px; }
+  .fleet-ic img { width: 100%; height: auto; }
+  .fleet-metin { padding: 0 6px; }
+  .fleet-cta { width: 100%; justify-content: center; }
+}
+@media (max-width: 600px) { .fleet-metin > span:last-child { display: none; } .fleet-cta { min-height: 40px; } }
+@media (prefers-reduced-motion: reduce) { .fleet-ic { transition: none; } .fleet-ic:hover { transform: none; } }
