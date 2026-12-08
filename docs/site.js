@@ -14,6 +14,20 @@
   const megaAyar = () => {}; // eski ürün menüsü kaldırıldı; ürünler erişim türüne göre menüde ve katalogda
   const menu = $('#menu');
   $('#menu-btn').addEventListener('click', () => dialogAc(menu));
+
+  /* ---- Key'im var: key indirme sayfasında doğrulanır (aynı sunucu kontrolü, aynı hata metinleri) ---- */
+  const keyDlg = $('#key-dlg');
+  if (keyDlg) {
+    $$('[data-key-ac]').forEach((b) => b.addEventListener('click', () => { if (menu) dialogKapat(menu); dialogAc(keyDlg); $('#key-giris').focus(); }));
+    $('#key-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const key = $('#key-giris').value.trim(), msg = $('#key-msg');
+      if (key.replace(/[^0-9a-z]/gi, '').length < 20) { msg.textContent = 'Key ARC-XXXXX-XXXXX-XXXXX-XXXXX biçiminde olmalı.'; msg.className = 'key-msg err'; return; }
+      try { sessionStorage.setItem('arc_key', key); sessionStorage.setItem('arc_key_oto', '1'); } catch {}
+      msg.textContent = 'İndirme sayfasına geçiliyor…'; msg.className = 'key-msg';
+      if (location.pathname === '/indir/') location.reload(); else location.href = '/indir/#indir';
+    });
+  }
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) dialogKapat(menu); });
 
   /* ---- arama ---- */
@@ -122,10 +136,10 @@
   /* ---- hesap (oturum bu sitenin localStorage'ında; yalnız okunur) ---- */
   (() => {
     const btn = $('#hesap-btn'), mob = $('#hesap-mob');
-    const donus = '?donus=' + encodeURIComponent(location.pathname);
+    const donus = '?donus=' + encodeURIComponent(location.pathname + location.search);
     let oturum = null, ozet = {};
     try { oturum = JSON.parse(oku('sb-vzibpccxwknhakzgmxfy-auth-token') || 'null'); ozet = JSON.parse(oku('arc_hesap_ozet') || '{}') || {}; } catch {}
-    const kayitDonus = (h) => h + (h.includes('donus=') ? '' : '&donus=' + encodeURIComponent(location.pathname));
+    const kayitDonus = (h) => h + (h.includes('donus=') ? '' : '&donus=' + encodeURIComponent(location.pathname + location.search));
     if (!oturum || !oturum.user) {
       btn.href = mob.href = '/hesap/giris.html' + donus;
       $$('#kayit-btn, #kayit-mob').forEach((a) => { a.href = kayitDonus(a.getAttribute('href')); });

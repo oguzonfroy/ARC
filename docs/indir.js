@@ -74,5 +74,10 @@
   });
 
   // Satın alma sayfasından gelen anahtar kutuya yazılır
-  try { const k = sessionStorage.getItem('arc_key'); if (k) { dlKey.value = k; sessionStorage.removeItem('arc_key'); dlBtn.focus(); } } catch {}
+  // Üst menüdeki "Key'im var" penceresinden gelen key kendiliğinden doğrulanır
+  try {
+    const k = sessionStorage.getItem('arc_key'), oto = sessionStorage.getItem('arc_key_oto');
+    if (k) { dlKey.value = k; sessionStorage.removeItem('arc_key'); dlBtn.focus(); }
+    if (k && oto) { sessionStorage.removeItem('arc_key_oto'); document.getElementById('dl-form').requestSubmit(); }
+  } catch {}
 })();
