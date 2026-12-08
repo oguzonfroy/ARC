@@ -80,7 +80,7 @@
   }
   const hataYazi = (e) => (e?.kod === 'giris' ? 'Oturumun kapanmış. Yeniden giriş yap.' : 'Sunucuya ulaşılamadı. Biraz sonra tekrar dene.');
   const DURUM_YAZI = {
-    limit: 'Çok hızlı işlem yaptın, biraz bekle.', yetki_yok: 'Bunun için yetkin yok.', not_found: 'Bulunamadı.', gecersiz: 'Bu işlem şu an yapılamıyor.',
+    limit: 'Çok hızlı işlem yaptın, biraz bekle.', metin_gecersiz: 'Mesaj 1-2000 karakter olmalı.', islem_gecersiz: 'Geçersiz işlem.', yetki_yok: 'Bunun için yetkin yok.', not_found: 'Bulunamadı.', gecersiz: 'Bu işlem şu an yapılamıyor.',
     ad_gecersiz: 'Ad 3-40 karakter olmalı; harf, rakam, boşluk ve . & \' _ - kullanılabilir.', ad_alinmis: 'Bu adda bir şirket zaten var.',
     ulke_gecersiz: 'Ülke seç.', metin_uzun: 'Metin çok uzun.', logo_gecersiz: 'Logo PNG, JPG ya da WebP olmalı (en çok 120 KB).',
     avatar_gecersiz: 'Avatar PNG, JPG, WebP ya da GIF olmalı (en çok 64 KB).', kapak_gecersiz: 'Kapak PNG, JPG ya da WebP olmalı (en çok 200 KB).',

@@ -43,6 +43,9 @@
     const i = el(ozel.cok ? 'textarea' : 'input'); Object.assign(i, ozel.ozellik || {}); if (!ozel.cok) i.type = ozel.tur || 'text';
     if (ozel.deger != null) i.value = ozel.deger; l.append(i); if (ozel.ipucu) l.append(el('small', 'mute', ozel.ipucu)); return [l, i];
   };
+  // Site yöneticisi mi (sunucu denetler; burada yalnız düğmeleri göstermek için)
+  let _admin;
+  const adminMi = async () => (_admin ??= (async () => (await oturum()) ? !!(await rpc('admin_panel_benim').catch(() => null))?.admin : false)());
   const ulkeSecenek = (bos) => [['', bos], ...ULKELER.map((k) => [k, ulkeAd(k)])];
   const sekmeler = (liste, varsayilan, ciz) => {
     // liste: [[anahtar, yazi]] · adres #anahtar ile paylaşılabilir
@@ -168,6 +171,12 @@
     const meta = el('p', 'ft-meta'); meta.append(el('span', '', ulkeAd(c.ulke)), el('span', '', `${sayi(c.uye)} üye`), alimRozet(c.alim_modu), el('span', 'mute', `Kuruluş ${tarih(c.olusturma, false)}`));
     ad.append(meta); kim.append(logoEl(c, 76), ad);
     ust.append(kim, katilimAlani(c, b, ben)); kok.replaceChildren(ust);
+    if (await adminMi()) {
+      const gz = dugme('Şirketi listeden kaldır', 'btn btn-tehlike-ince btn-kucuk');
+      gz.onclick = async () => { if (!await onay('Şirket gizlensin mi?', ['Şirket listeden ve sayfasından kalkar; veriler silinmez. Geri almak için Yönetim › Şirket bölümünde "Göster"i kullan.'], { evet: 'Gizle', tehlike: true })) return;
+        const r = await rpc('admin_islem', { p_islem: 'sirket_gizle', p_id: c.slug }).catch(() => null); if (r?.status === 'ok') location.href = '/sefer/sirketler/'; else alert(durumYazi(r)); };
+      ust.append(gz);
+    }
     const liste = [['genel', 'Genel'], ['uyeler', `Üyeler (${d.uyeler.length})`]];
     if (yetkili) liste.push(['basvurular', 'Başvurular'], ['davetler', 'Davetler'], ['harita', 'Canlı Harita'], ['ayarlar', 'Ayarlar']);
     const s = sekmeler(liste, 'genel', (a, g) => ({ genel: genel, uyeler: uyeler, basvurular: basvurular, davetler: davetler, harita: canliHarita, ayarlar: ayarlar })[a](g));
@@ -562,11 +571,19 @@
       const t = r.konu; document.title = `${t.baslik} · Forum · ARC`;
       const yol = el('nav', 'ft-yol'); yol.setAttribute('aria-label', 'Konum'); yol.append(bag('Forum', '/sefer/forum/'), el('span', '', ' › '), bag(t.kategori.ad, `/sefer/forum/kategori/?k=${encodeURIComponent(t.kategori.slug)}`));
       const bas_ = bas(t.baslik, null); const et = el('p', 'ft-meta'); if (t.kilitli) et.append(el('span', 'ft-etiket mute', 'Kilitli')); if (t.gizli) et.append(el('span', 'ft-etiket err', 'Gizlendi')); bas_.firstChild.append(et);
+      const adm = await adminMi();
+      const kaliciSil = async (islem, kimlik, baslik, sonra) => {
+        if (!await onay(baslik, ['Bu işlem geri alınamaz; kayıt veritabanından silinir.'], { evet: 'Kalıcı sil', tehlike: true })) return;
+        const s_ = await rpc('admin_islem', { p_islem: islem, p_id: String(kimlik) }).catch(() => null);
+        if (s_?.status === 'ok') sonra(); else alert(durumYazi(s_));
+      };
       if (r.mod) {
         const m = el('div', 'ft-sira'); const ki = dugme(t.kilitli ? 'Kilidi aç' : 'Kilitle'); const gz = dugme(t.gizli ? 'Konuyu göster' : 'Konuyu gizle', 'btn btn-tehlike-ince btn-kucuk');
         ki.onclick = async () => { await rpc('forum_mod', { p_islem: t.kilitli ? 'konu_ac' : 'konu_kilitle', p_id: t.id }).catch(() => null); yukle(); };
         gz.onclick = async () => { await rpc('forum_mod', { p_islem: t.gizli ? 'konu_goster' : 'konu_gizle', p_id: t.id }).catch(() => null); yukle(); };
-        m.append(ki, gz); bas_.append(m);
+        m.append(ki, gz);
+        if (adm) { const sl = dugme('Konuyu kalıcı sil', 'btn btn-tehlike-ince btn-kucuk'); sl.onclick = () => kaliciSil('konu_sil', t.id, 'Konu kalıcı silinsin mi?', () => { location.href = `/sefer/forum/kategori/?k=${encodeURIComponent(t.kategori.slug)}`; }); m.append(sl); }
+        bas_.append(m);
       }
       const ol = el('ol', 'ft-mesajlar');
       r.mesajlar.forEach((m, i) => {
@@ -589,6 +606,7 @@
           eylem.append(dz);
         }
         if (r.mod) { const g = dugme(m.gizli ? 'Göster' : 'Gizle', 'btn btn-tehlike-ince btn-kucuk'); g.onclick = async () => { await rpc('forum_mod', { p_islem: m.gizli ? 'mesaj_goster' : 'mesaj_gizle', p_id: m.id }).catch(() => null); yukle(); }; eylem.append(g); }
+        if (adm && !(sayfa === 0 && i === 0)) { const sl = dugme('Kalıcı sil', 'btn btn-tehlike-ince btn-kucuk'); sl.onclick = () => kaliciSil('mesaj_sil', m.id, 'Mesaj kalıcı silinsin mi?', yukle); eylem.append(sl); }
         if (eylem.children.length) li.append(eylem);
         ol.append(li);
       });
@@ -716,7 +734,10 @@
     if (!await oturum()) { kok.append(girisKutu('Profil ayarları için ARC hesabınla giriş yap.')); return; }
     let ben; try { ben = await rpc('fleet_benim'); } catch (e) { kok.append(bilgi(hataYazi(e), 'err')); return; }
     const link = bag('Herkese açık profilim', `/sefer/surucu/?id=${encodeURIComponent(ben.sid)}`, 'btn btn-ikinci btn-kucuk');
-    kok.firstChild.append(link);
+    const gk = bag('Mesajlarım', '/sefer/mesajlar/', 'btn btn-ikinci btn-kucuk');
+    rpc('arc_mesajlarim').then((r) => { const n = (r?.liste || []).filter((x) => x.yeni).length; if (n) gk.textContent = `Mesajlarım (${n} yeni)`; }).catch(() => {});
+    kok.firstChild.append(link, gk);
+    if (await adminMi()) kok.firstChild.append(bag('Yönetim', '/sefer/yonetim/', 'btn btn-ana btn-kucuk'));
     // davetler
     const dv = el('section', 'kutu ft-kutu'); dv.append(el('h2', '', 'Davetlerim')); kok.append(dv);
     (async () => {
@@ -817,6 +838,74 @@
     kart.append(eylem, msg); kok.replaceChildren(kart);
   }
 
-  const SAYFA = { sirketler, 'sirket-olustur': sirketOlustur, sirket, suruculer, surucu, siralama, forum, 'forum-kategori': forumKategori, 'forum-konu': forumKonu, konvoylar, konvoy, profil, davet };
+  // ================================================================ MESAJLARIM (gönderen her zaman "ARC APP")
+  async function mesajlar() {
+    kok.replaceChildren(bas('Mesajlarım', 'ARC APP ekibinden sana gelen mesajlar. ARC Fleet açıksa programda da açılır pencere olarak görünür.'));
+    if (!await oturum()) { kok.append(girisKutu('Mesajlarını görmek için ARC hesabınla giriş yap.')); return; }
+    let r; try { r = await rpc('arc_mesajlarim'); } catch (e) { kok.append(bilgi(hataYazi(e), 'err')); return; }
+    if (!r.liste.length) { kok.append(bilgi('Henüz mesajın yok.')); return; }
+    const ol = el('ol', 'ft-mesajlar');
+    for (const m of r.liste) {
+      const li = el('li', 'kutu ft-mesaj'); const ust = el('div', 'ft-satir');
+      ust.append(el('b', '', 'ARC APP'), el('span', 'mute', tarih(m.zaman))); if (m.yeni) ust.append(el('span', 'ft-etiket ok', 'Yeni'));
+      li.append(ust, el('p', 'ft-metin', m.metin)); ol.append(li);
+      if (m.yeni) rpc('arc_mesaj_okundu', { p_id: m.id }).catch(() => {});
+    }
+    kok.append(ol);
+  }
+
+  // ================================================================ YÖNETİM (yalnız site yöneticisi; her işlem sunucuda yeniden denetlenir)
+  async function yonetim() {
+    kok.replaceChildren(bas('Yönetim', 'Uygulamayı kullananlar, kişisel mesaj, canlı duyuru ve şirket görünürlüğü. Mesajlarda gönderen her zaman "ARC APP" görünür.'));
+    if (!await oturum()) { kok.append(girisKutu('Bu sayfa için giriş yap.')); return; }
+    if (!await adminMi()) { kok.append(bilgi('Bu sayfaya erişim yetkin yok.', 'err')); return; }
+    const mesajFormu = (kisi) => {
+      const f = el('form', 'ft-form'); const [lm, mt] = giris(`${kisi.ad || 'Sürücü'} kişisine mesaj`, { cok: true, ozellik: { required: true, maxLength: 2000, rows: 3 } });
+      const msg = mesajAlan(); const g = dugme('Gönder', 'btn btn-ana btn-kucuk', 'submit'); f.append(lm, g, msg);
+      f.onsubmit = async (e) => { e.preventDefault(); g.disabled = true;
+        const s_ = await rpc('admin_mesaj_gonder', { p_sid: kisi.sid, p_metin: mt.value }).catch((err) => ({ status: 'hata', err }));
+        g.disabled = false; if (s_.status === 'ok') { mt.value = ''; yaz(msg, 'Gönderildi. Program açıksa birkaç saniye içinde görür; sitede Mesajlarım\'da da durur.', 'ok'); } else yaz(msg, s_.status === 'hata' ? hataYazi(s_.err) : durumYazi(s_), 'err'); };
+      return f;
+    };
+    const mesajDugme = (kisi, yer) => { const b = dugme('Mesaj'); b.onclick = () => { const f = mesajFormu(kisi); yer.replaceChildren(f); f.querySelector('textarea').focus(); }; return b; };
+
+    // canlı duyuru
+    const du = el('section', 'kutu ft-kutu'); du.append(el('h2', '', 'Uygulamayı kullananlara canlı mesaj'), el('p', 'mute', 'Şu an ARC Fleet açık olan herkese ve 10 dakika içinde açanlara açılır pencere olarak gider.'));
+    const df = el('form', 'ft-form'); const [dl, dm] = giris('Mesaj', { cok: true, ozellik: { required: true, maxLength: 2000, rows: 3 } }); const dmsg = mesajAlan(); const dg = dugme('Herkese gönder', 'btn btn-ana btn-kucuk', 'submit');
+    df.append(dl, dg, dmsg); du.append(df);
+    df.onsubmit = async (e) => { e.preventDefault(); if (!await onay('Canlı duyuru gönderilsin mi?', ['ARC Fleet açık olan herkese ARC APP adıyla açılır pencere olarak gider.'], { evet: 'Gönder' })) return;
+      dg.disabled = true; const s_ = await rpc('admin_canli_duyuru', { p_metin: dm.value }).catch((err) => ({ status: 'hata', err })); dg.disabled = false;
+      if (s_.status === 'ok') { dm.value = ''; yaz(dmsg, `Gönderildi. Şu an çevrimiçi: ${sayi(s_.cevrimici)} kişi.`, 'ok'); } else yaz(dmsg, s_.status === 'hata' ? hataYazi(s_.err) : durumYazi(s_), 'err'); };
+
+    // canlı liste
+    const cl = el('section', 'kutu ft-kutu'); const clBas = el('h2', '', 'Şu an uygulamayı kullananlar'); const clIc = el('div'); const clForm = el('div');
+    cl.append(clBas, el('p', 'mute', 'Son 10 dakikada ARC Fleet\'i açık olanlar; 30 saniyede bir yenilenir.'), clIc, clForm);
+    const canliYukle = async () => {
+      const r = await rpc('admin_canli_liste').catch(() => null); if (r?.status !== 'ok') { clIc.replaceChildren(bilgi('Liste alınamadı.', 'err')); return; }
+      clBas.textContent = `Şu an uygulamayı kullananlar (${r.liste.length})`;
+      if (!r.liste.length) { clIc.replaceChildren(bilgi('Şu an kimse yok.')); return; }
+      clIc.replaceChildren(tablo(['Sürücü', 'Durum', 'Son görülme', 'Sefer', ''], r.liste.map((k) => [kisiEl({ sid: k.sid, ad: k.ad }),
+        k.oyunda ? (k.duraklatildi ? 'Oyunda (duraklatıldı)' : 'Oyunda') : 'Program açık', once(k.son),
+        k.sefer ? `${k.sefer.yuk || '—'} · ${k.sefer.nereden || '?'} → ${k.sefer.nereye || '?'}` : '—', mesajDugme(k, clForm)]), 'Uygulamayı kullananlar'));
+    };
+    canliYukle(); setInterval(() => { if (!document.hidden) canliYukle(); }, 30000);
+
+    // kişi ara
+    const ka = el('section', 'kutu ft-kutu'); ka.append(el('h2', '', 'Kişi bul ve mesaj at'));
+    const [al, ai] = giris('Görünen ad', { ozellik: { minLength: 2, maxLength: 40 } }); const kaIc = el('div'); const kaForm = el('div'); ka.append(al, kaIc, kaForm);
+    let zm; ai.oninput = () => { clearTimeout(zm); zm = setTimeout(async () => { if (ai.value.trim().length < 2) { kaIc.replaceChildren(); return; }
+      const r = await rpc('admin_kisi_ara', { p_ara: ai.value }).catch(() => null); const l = r?.liste || [];
+      kaIc.replaceChildren(l.length ? tablo(['Sürücü', ''], l.map((k) => [kisiEl(k), mesajDugme(k, kaForm)]), 'Arama sonucu') : bilgi('Bulunamadı.')); }, 300); };
+
+    // şirket görünürlüğü
+    const sg = el('section', 'kutu ft-kutu'); sg.append(el('h2', '', 'Şirket görünürlüğü'), el('p', 'mute', 'Şirket adresindeki kısa adı (…/sirket/?s=KISA-AD) yaz. Gizlenen şirketin verileri silinmez.'));
+    const [sl, si] = giris('Şirket kısa adı', { ozellik: { maxLength: 60 } }); const smsg = mesajAlan(); const ss_ = el('div', 'ft-sira');
+    for (const [islem, yazi] of [['sirket_gizle', 'Gizle'], ['sirket_goster', 'Göster']]) { const b = dugme(yazi); b.onclick = async () => {
+      const r = await rpc('admin_islem', { p_islem: islem, p_id: si.value.trim() }).catch(() => null); yaz(smsg, r?.status === 'ok' ? 'Yapıldı.' : r?.status === 'not_found' ? 'Bu kısa adla şirket yok.' : durumYazi(r), r?.status === 'ok' ? 'ok' : 'err'); }; ss_.append(b); }
+    sg.append(sl, ss_, smsg);
+    kok.append(du, cl, ka, sg);
+  }
+
+  const SAYFA = { sirketler, 'sirket-olustur': sirketOlustur, sirket, suruculer, surucu, siralama, forum, 'forum-kategori': forumKategori, 'forum-konu': forumKonu, konvoylar, konvoy, profil, davet, mesajlar, yonetim };
   const f = SAYFA[kap.dataset.ft]; if (f) f().catch((e) => { console.error(e); kok.replaceChildren(bilgi('Sayfa yüklenemedi. Biraz sonra yenile.', 'err')); });
 })();

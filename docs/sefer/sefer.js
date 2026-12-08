@@ -177,6 +177,8 @@
   $('#sf-daha').addEventListener('click', () => { sec.sayfa++; liste(true); });
   $('#sf-detay').addEventListener('close', () => { const u = new URL(location.href); u.searchParams.delete('id'); history.replaceState(null, '', u); });
   $('#sf-detay').addEventListener('click', (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+  // İndirme sayısı (Discord log kanalı); indirmeyi geciktirmez, hata önemsiz
+  document.querySelectorAll('[data-fleet-indir]').forEach((a) => a.addEventListener('click', () => { rpc('fleet_indirme_kaydet', { p_urun: 'fleet' }).catch(() => {}); }));
 
   (async () => {
     ss = await oturum();
