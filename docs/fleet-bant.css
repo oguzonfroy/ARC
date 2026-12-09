@@ -20,3 +20,22 @@
 }
 @media (max-width: 600px) { .fleet-metin > span:last-child { display: none; } .fleet-cta { min-height: 40px; } }
 @media (prefers-reduced-motion: reduce) { .fleet-ic { transition: none; } .fleet-ic:hover { transform: none; } }
+/* İlk girişte açılan ARC Fleet tanıtım penceresi (fleet-reklam.js) */
+.fleet-reklam { position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgb(5 4 10 / .72); backdrop-filter: blur(4px); animation: fleet-reklam-gel .2s ease-out; }
+.fleet-reklam-kutu { position: relative; flex: 0 1 560px; min-width: 0; width: min(560px, 100%); max-height: calc(100vh - 40px); overflow: auto; border: 1px solid #3a2f57; border-radius: 18px; background: linear-gradient(180deg, #160f29, #0f0c18); color: #f1eefa; box-shadow: 0 30px 80px -20px rgb(139 92 246 / .6); }
+.fleet-reklam-kutu img { display: block; width: 100%; height: auto; }
+.fleet-reklam-ic { display: grid; gap: 10px; padding: 18px 24px 22px; font: 500 15px/1.5 Onest, sans-serif; }
+.fleet-reklam-ic .fleet-yeni { justify-self: start; }
+.fleet-reklam-ic h2 { margin: 0; font: 700 22px/1.25 Unbounded, Onest, sans-serif; }
+.fleet-reklam-ic p { margin: 0; color: #c9c2dc; }
+.fleet-reklam-kural { padding: 8px 12px; border-radius: 10px; background: rgb(139 92 246 / .16); color: #e4dcff !important; font-weight: 600; }
+.fleet-reklam-dugme { display: flex; gap: 10px; align-items: center; margin-top: 4px; }
+.fleet-reklam-dugme .fleet-cta { text-decoration: none; }
+.fleet-reklam-sonra { min-height: 44px; padding: 0 16px; border: 1px solid #3a2f57; border-radius: 12px; background: transparent; color: #c9c2dc; font: 600 15px/1 Onest, sans-serif; cursor: pointer; }
+.fleet-reklam-sonra:hover { border-color: #8b5cf6; color: #fff; }
+.fleet-reklam-ic small { color: #8c84a6; font-size: 13px; }
+.fleet-reklam-kapat { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgb(0 0 0 / .55); color: #fff; font: 400 24px/1 sans-serif; cursor: pointer; }
+.fleet-reklam :focus-visible { outline: 2px solid #c4a8ff; outline-offset: 3px; }
+@keyframes fleet-reklam-gel { from { opacity: 0; } }
+@media (max-width: 600px) { .fleet-reklam-dugme { flex-direction: column; align-items: stretch; } .fleet-reklam-dugme .fleet-cta { justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .fleet-reklam { animation: none; } }

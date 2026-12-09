@@ -114,19 +114,6 @@
     $('#ad').value = p.ad || '';
     $('#discord').value = p.discord_id || '';
     profilCiz();
-    yonetimEkle();
-  }
-
-  // Yalnız ARC Fleet yöneticisine: sunucu admin_panel_benim ile söyler (sayfa yetki vermez, panel RPC'leri ayrıca denetler)
-  async function yonetimEkle() {
-    let data = null;
-    try { ({ data } = await sb.rpc('admin_panel_benim')); } catch { return; }
-    if (!data?.admin || $('#sek-yonetim')) return;
-    const b = document.createElement('button');
-    b.id = 'sek-yonetim'; b.type = 'button';
-    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="7" cy="18" r="2" fill="currentColor"/></svg>Yönetim';
-    b.onclick = () => { location.href = '/sefer/yonetim/'; };
-    $('.yan').append(b);
   }
 
   async function guncelle(alanlar) {
