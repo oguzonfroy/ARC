@@ -5,6 +5,7 @@
   const oku = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
   const yaz = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} };
   const SB = 'https://vzibpccxwknhakzgmxfy.supabase.co', ANAHTAR = 'sb_publishable_jGZPav4_4lXkdlf7ZRFnoA_19FXcP_p';
+  const DIL = window.ARC_DIL, yerel = DIL?.yerel || 'tr-TR', c = (m) => DIL ? DIL.c(m) : m; // sitenin dili: dil/dil.js
   const sade = (t) => t.toLocaleLowerCase('tr-TR').replace(/ı/g, 'i').replace(/ş/g, 's').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/ç/g, 'c').normalize('NFD').replace(/[̀-ͯ]/g, '');
   const dialogAc = (d) => { if (!d.open) d.showModal ? d.showModal() : d.setAttribute('open', ''); };
   const dialogKapat = (d) => { if (d.open) d.close ? d.close() : d.removeAttribute('open'); };
@@ -36,8 +37,8 @@
   const dizin = () => window.ARC_DIZIN || [];
   const araCiz = () => {
     const q = sade(giris.value.trim()).split(/\s+/).filter(Boolean);
-    sonuclar = dizin().filter((d) => { d.s ??= sade([d.t, d.a, d.k].join(' ')); return q.every((p) => d.s.includes(p)); });
-    if (q.length) sonuclar.sort((x, y) => (sade(y.t).startsWith(q[0]) - sade(x.t).startsWith(q[0])));
+    sonuclar = dizin().filter((d) => { d.s ??= sade([c(d.t), c(d.a), c('ara:' + d.u), d.t, d.a, d.k].join(' ')); return q.every((p) => d.s.includes(p)); });
+    if (q.length) sonuclar.sort((x, y) => (sade(c(y.t)).startsWith(q[0]) - sade(c(x.t)).startsWith(q[0])));
     sonuclar = sonuclar.slice(0, q.length ? 12 : 18);
     secili = 0;
     liste.replaceChildren();
@@ -211,12 +212,12 @@
     $$('[data-sayac]').forEach((el) => {
       const u = cfg[el.dataset.sayac]; if (!u) return;
       const n = (u.elden || 0) + t.reduce((s, x) => s + (String(x[0]).startsWith(u.etiket) ? x[1] : 0), 0);
-      if (n >= (cfg.esik || 0)) { el.textContent = n.toLocaleString('tr-TR') + ' indirme'; el.hidden = false; }
+      if (n >= (cfg.esik || 0)) { el.textContent = n.toLocaleString(yerel) + ' indirme'; el.hidden = false; }
     });
   })();
   const fn = `${SB}/functions/v1/`;
   if ($('[data-fiyat]')) post(fn + 'shopier-webhook', { action: 'pay_info' }).then((d) => {
-    if (d && d.price) $$('[data-fiyat]').forEach((x) => { x.textContent = Number(d.price).toLocaleString('tr-TR', { maximumFractionDigits: 2 }); });
+    if (d && d.price) $$('[data-fiyat]').forEach((x) => { x.textContent = Number(d.price).toLocaleString(yerel, { maximumFractionDigits: 2 }); });
   });
   if ($('#canli')) post(fn + 'download', { action: 'stats' }).then((st) => { if (st && st.active > 0) { $('#canli-n').textContent = st.active; $('#canli').hidden = false; } });
   // sürüm notlarının ilk kaydı: ana sayfa kutusu ve menüdeki "yeni" noktası
@@ -225,7 +226,8 @@
     if (location.pathname.startsWith('/yenilikler')) yaz('arc_yenilik', son.surum);
     else if (oku('arc_yenilik') !== son.surum) $$('[data-yeni]').forEach((x) => { x.hidden = false; });
     const k = $('#son-surum'); if (!k) return;
-    $('h3', k).textContent = son.surum + ' yayında'; $('p', k).textContent = son.tr[0] ? son.tr[0].baslik + '. ' + son.tr[0].aciklama.split(/(?<=\.)\s/)[0] : '';
+    const ilk = (son[DIL?.kod] || (DIL && son.en) || son.tr)[0]; // Rusça not yok, İngilizcesi görünür
+    $('h3', k).textContent = son.surum + ' yayında'; $('p', k).textContent = ilk ? ilk.baslik + '. ' + ilk.aciklama.split(/(?<=\.)\s/)[0] : '';
   });
 
   /* ---- ücretsiz uygulamalar yalnız üyelere: giriş yoksa girişe, varsa sunucuya üye adına yaz, sonra indir ---- */

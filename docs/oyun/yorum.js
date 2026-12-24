@@ -31,20 +31,21 @@
 
   /* ---- liste ---- */
   const liste = $('#yorum-liste'), ozet = $('#yorum-ozet'), devam = $('#yorum-devam'); let enEski = null;
-  const tarih = (t) => { const d = new Date(t), dk = (Date.now() - d) / 60000; if (dk < 1) return 'az önce'; if (dk < 60) return Math.floor(dk) + ' dakika önce'; if (dk < 1440) return Math.floor(dk / 60) + ' saat önce'; return d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }); };
+  const tarih = (t) => { const d = new Date(t), dk = (Date.now() - d) / 60000; if (dk < 1) return 'az önce'; if (dk < 60) return Math.floor(dk) + ' dakika önce'; if (dk < 1440) return Math.floor(dk / 60) + ' saat önce'; return d.toLocaleDateString(window.ARC_DIL?.yerel || 'tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }); };
   const yildizlar = (n) => { const s = yap('span', 'yildiz', '★'.repeat(n) + '☆'.repeat(5 - n)); s.setAttribute('role', 'img'); s.setAttribute('aria-label', `5 üzerinden ${n}`); return s; };
+  const aynen = (e) => { e.setAttribute('translate', 'no'); return e; }; // insanların yazdığı, sitenin sözlüğünden geçmez
   const ciz = (y) => {
-    const a = yap('article', 'yorum-tek'), k = yap('div', 'yorum-kim'); k.append(yap('b', '', y.ad)); if (y.ekip) k.append(yap('span', 'rz', 'Geliştirici')); if (y.puan) k.append(yildizlar(y.puan));
+    const a = yap('article', 'yorum-tek'), k = yap('div', 'yorum-kim'); const kim = yap('b', '', y.ad); k.append(y.ad === 'Misafir' ? kim : aynen(kim)); if (y.ekip) k.append(yap('span', 'rz', 'Geliştirici')); if (y.puan) k.append(yildizlar(y.puan));
     const t = yap('time', '', tarih(y.tarih)); t.dateTime = y.tarih; k.append(t);
     if (y.silebilir) { const s = yap('button', '', 'Sil'); s.type = 'button'; let emin = 0; s.addEventListener('click', async () => { if (!emin) { emin = 1; s.textContent = 'Silinsin mi?'; setTimeout(() => { emin = 0; s.textContent = 'Sil'; }, 4000); return; } s.disabled = true; try { const r = await cagir('oyun_yorum_sil', { p_id: y.id }); if (r.status !== 'ok') throw 0; await getir(); } catch { s.disabled = false; s.textContent = 'Silinemedi'; } }); k.append(s); }
-    a.append(k, yap('p', '', y.metin)); return a;
+    a.append(k, aynen(yap('p', '', y.metin))); return a;
   };
   async function getir(once = null, yeni = null) {
     const r = await cagir('oyun_yorum_liste', { p_oyun: OYUN, p_once: once }); if (r.status !== 'ok') throw new Error(r.status);
     const l = r.yorumlar.map((y) => { const a = ciz(y); if (y.id === yeni) a.classList.add('yeni'); return a; });
     if (once) liste.append(...l); else liste.replaceChildren(...(l.length ? l : [yap('p', 'yorum-bos', 'Henüz yorum yok. İlkini sen yaz.')]));
     if (r.yorumlar.length) enEski = r.yorumlar.at(-1).id; devam.hidden = r.yorumlar.length < 20 || liste.querySelectorAll('.yorum-tek').length >= r.toplam;
-    ozet.replaceChildren(); if (r.puanlayan) ozet.append(yildizlar(Math.round(r.ortalama)), yap('b', '', String(r.ortalama).replace('.', ',') + ' / 5')); if (r.toplam) ozet.append(yap('span', '', r.toplam + ' yorum'));
+    ozet.replaceChildren(); if (r.puanlayan) ozet.append(yildizlar(Math.round(r.ortalama)), yap('b', '', Number(r.ortalama).toLocaleString(window.ARC_DIL?.yerel || 'tr-TR') + ' / 5')); if (r.toplam) ozet.append(yap('span', '', r.toplam + ' yorum'));
   }
   const olmadi = () => { const p = yap('p', 'yorum-bos', 'Yorumlar şu an açılamadı. '), b = yap('button', 'btn btn-ikinci btn-kucuk', 'Tekrar dene'); b.type = 'button'; b.addEventListener('click', () => getir().catch(olmadi)); p.append(b); liste.replaceChildren(p); devam.hidden = true; };
   devam.addEventListener('click', async () => { devam.disabled = true; try { await getir(enEski); } catch { devam.textContent = 'Açılamadı, tekrar dene'; } devam.disabled = false; });

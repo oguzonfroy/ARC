@@ -1,0 +1,19 @@
+/* Dil seçici: görünen kısım kısa kod, üstünde saydam gerçek <select> (telefonda kendi seçicisini açar). */
+.dil-sec { position: relative; flex: none; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 11px; border: 1px solid rgb(196 168 255 / .2); border-radius: 10px; color: #cfc8e2; font: 600 13.5px/1 "Onest", "Segoe UI", system-ui, sans-serif; cursor: pointer; }
+.dil-sec:hover { border-color: rgb(196 168 255 / .45); color: #fff; }
+.dil-sec:focus-within { outline: 2px solid #c4a8ff; outline-offset: 2px; }
+.dil-sec svg { width: 16px; height: 16px; flex: none; }
+.dil-sec select { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; font-size: 16px; cursor: pointer; appearance: none; }
+.dil-sec option { background: #15131f; color: #fff; }
+.ust-cubuk .dil-sec { margin-left: auto; } .ust-cubuk .dil-sec + .menu-kap { margin-left: 0; }
+.dil-kose { position: fixed; z-index: 60; top: 12px; right: 12px; background: #15131f; }
+.dil-yan { display: inline-flex; align-items: center; gap: 16px; }
+@media (max-width: 420px) { .dil-sec { padding: 0 9px; } }
+/* Dil seçici ve uzun Rusça sözler üst menüye sığsın */
+@media (min-width: 1200px) and (max-width: 1500px) { .ust .ara-btn kbd { display: none; } .ust nav { gap: 0; } .ust nav > a { padding-inline: 10px; } .ust .btn { padding-inline: 11px; } }
+@media (min-width: 1200px) and (max-width: 1365px) { .ust .ara-btn span, .ust .dil-sec svg { display: none; } .ust nav > a { padding-inline: 8px; } .ust .ust-ic { gap: 16px; } }
+html:not([lang="tr"]) .kart-ust b, html:not([lang="tr"]) .kart-ust small { overflow-wrap: anywhere; hyphens: auto; }
+html[lang="ru"] .benzer .kart-ust b { font-size: 14px; letter-spacing: -.02em; }
+html:not([lang="tr"]) .kart-ust > span { min-width: 0; }
+/* oyun oynanırken düğme ekranda durmasın */
+body:has(#giris[hidden]) .dil-kose { display: none; }

@@ -8,7 +8,7 @@
   const dlg = $('odeme'), satinBtn = $('satin-btn'), formEkran = $('od-form-ekran'), sonucEkran = $('od-sonuc-ekran'), sonuc = $('od-sonuc');
   const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let bilgi = { status: '?', price: 500 };
-  const tl = (p) => Number(p).toLocaleString('tr-TR', { maximumFractionDigits: 2 });
+  const tl = (p) => Number(p).toLocaleString(window.ARC_DIL?.yerel || 'tr-TR', { maximumFractionDigits: 2 });
   const sureYazi = (dk) => !dk ? null : dk % 1440 === 0 ? `${dk / 1440} GÜN` : dk % 60 === 0 ? `${dk / 60} SAAT` : `${dk} DAKİKA`;
   const istek = async (govde) => {
     const r = await fetch(PAY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(govde) });

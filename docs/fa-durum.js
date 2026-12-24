@@ -27,7 +27,7 @@
       else if (k && k.durum === 'bekliyor') yaz('#fk-kalan', `${saat(k.sure_dk * 60000)} (etkinleştirince başlar)`);
       else yaz('#fk-kalan', 'Yok');
       yaz('#fk-hak', d.sonraki_hak && Date.parse(d.sonraki_hak) > simdi
-        ? new Date(Date.parse(d.sonraki_hak)).toLocaleString('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })
+        ? new Date(Date.parse(d.sonraki_hak)).toLocaleString(window.ARC_DIL?.yerel || 'tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })
         : d.dogrulandi ? 'Şimdi kullanılabilir' : '—');
     })
     .catch(() => { yaz('#fk-durum', 'Durum alınamadı'); yaz('#fk-not', 'Hesabım sayfasından tekrar dene.'); });

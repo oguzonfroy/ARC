@@ -62,7 +62,7 @@
     $('#fa-al').hidden = !(d.dogrulandi);
     $('#fa-indir').hidden = !(durum === 'bekliyor' || durum === 'aktif');
     const not = !d.acik ? HATA.kapali : d.engelli ? HATA.engelli : !d.eposta ? HATA.eposta_uygun_degil
-      : durum === 'bekliyor' && d.cihaz_hak ? `Key hazır. Aynı bilgisayarda yeni ücretsiz kullanım ${new Date(d.cihaz_hak).toLocaleString('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })} tarihinde açılır.`
+      : durum === 'bekliyor' && d.cihaz_hak ? `Key hazır. Aynı bilgisayarda yeni ücretsiz kullanım ${new Date(d.cihaz_hak).toLocaleString(window.ARC_DIL?.yerel || 'tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })} tarihinde açılır.`
       : durum === 'bekliyor' ? 'Key hazır. ARC APP\'i indir, açılışta bu keyi gir; süren o anda başlar. Kullanmazsan bir sonraki hakkınla birlikte geçersiz olur.'
       : durum === 'aktif' ? 'Süre uygulama kapalıyken de ilerler. Key yalnız ilk etkinleştirildiği bilgisayarda çalışır; bir bilgisayar her bekleme süresinde bir kez ücretsiz kullanılabilir.' : '';
     $('#fa-not').textContent = not;

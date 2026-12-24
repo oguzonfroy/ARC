@@ -43,7 +43,7 @@
     document.getElementById('dl-ok-s').textContent = dcToken ? 'İndirme başladı. Discord hesabına bağlandı, sana DM geldi.' : 'İndirme başladı. Başlamadıysa aşağıdaki butona bas.';
     const liste = document.getElementById('dl-yeni-l'); liste.textContent = '';
     if (sonSurum && sonSurum.surum === d.version) {
-      sonSurum.tr.slice(0, 4).forEach((m) => { const li = document.createElement('li'); li.textContent = m.baslik; liste.append(li); });
+      (sonSurum[window.ARC_DIL?.kod] || (window.ARC_DIL && sonSurum.en) || sonSurum.tr).slice(0, 4).forEach((m) => { const li = document.createElement('li'); li.textContent = m.baslik; liste.append(li); });
       document.getElementById('dl-yeni').hidden = !liste.children.length;
     }
     dlOk.hidden = false;

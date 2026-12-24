@@ -13,6 +13,8 @@
   const SINIR = 1200;            // sunucudaki kullanıcı mesajı sınırıyla aynı
   const GONDERILEN = 12;         // sunucuya giden son mesaj sayısı
   const SAKLANAN = 60;
+  // Sitenin dili (dil/dil.js). Sunucudaki yönerge Türkçe olduğundan öbür dillerde son mesaja cevap dili eklenir.
+  const c = (m) => window.ARC_DIL ? window.ARC_DIL.c(m) : m, CEVAP_DILI = { en: '\n\n(Please answer in English.)', ru: '\n\n(Пожалуйста, ответь на русском языке.)' }[window.ARC_DIL?.kod] || '';
   const KARSILAMA = 'Merhaba! 👋 Ben **ARC AI**. ARC, ürünlerimiz, lisans, kurulum ve Discord topluluğu hakkında sorularını yanıtlayabilirim.\n\nAşağıdaki konulardan birini seçebilir ya da sorunu yazabilirsin.';
   const HIZLI = [
     ['urun', 'Ürünler Hakkında', 'ARC\'ta hangi ürünler var, ne işe yarıyorlar?'],
@@ -145,7 +147,7 @@
 
   // ---------- yardımcılar ----------
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-  const saat = (t) => new Date(t).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+  const saat = (t) => new Date(t).toLocaleTimeString(window.ARC_DIL?.yerel || 'tr-TR', { hour: '2-digit', minute: '2-digit' });
   const oku = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
   const yaz = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* özel pencere: geçmiş tutulmaz */ } };
   const BOLUM = { ucretsiz: 'Ücretsiz uygulamalar', lisans: 'Lisans', urunler: 'Ürünler', indir: 'İndir', ets2: 'ETS2 Auto Drive', arcplay: 'ARC Play', fishing: 'Rina Auto Fishing',
@@ -161,7 +163,7 @@
     if (u.protocol !== 'https:' || !GUVENLI_HOST.test(u.hostname)) return esc(url);
     const ic = /arcappss\.com\.tr$/i.test(u.hostname);
     const yazi = ic ? (BOLUM[u.hash.slice(1)] ? BOLUM[u.hash.slice(1)] : u.pathname === '/gizlilik.html' ? 'Gizlilik' : 'arcappss.com.tr') : 'Discord sunucusu';
-    return `<a href="${esc(u.href)}"${ic ? ' data-ic="1"' : ' target="_blank" rel="noopener noreferrer"'}>${esc(yazi)}</a>${esc(kalan)}`;
+    return `<a href="${esc(u.href)}"${ic ? ' data-ic="1"' : ' target="_blank" rel="noopener noreferrer"'}>${esc(c(yazi))}</a>${esc(kalan)}`;
   }
   function satirIci(t) {
     // önce kaçır, sonra kalın; bağlantılar ham metinden bulunur ki kaçırma URL'yi bozmasın
@@ -205,7 +207,7 @@
         <button class="arcai-ikon" type="button" data-is="yeni" title="Yeni sohbet" aria-label="Yeni sohbet başlat">${IKON.yeni}</button>
         <button class="arcai-ikon" type="button" data-is="kapat" title="Kapat" aria-label="Sohbeti kapat">${IKON.kapat}</button>
       </div>
-      <div class="arcai-akis" aria-live="polite" aria-relevant="additions"></div>
+      <div class="arcai-akis" translate="no" aria-live="polite" aria-relevant="additions"></div>
       <a class="arcai-dc" href="${DISCORD}" target="_blank" rel="noopener noreferrer">${IKON.discord}Discord'a Yönlendir</a>
       <form class="arcai-giris" novalidate>
         <label><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Mesajın</span>
@@ -227,31 +229,31 @@
     const av = m.rol === 'kullanici' ? `<div class="arcai-av">${SVG('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>')}</div>` : '<div class="arcai-av"><img src="/arc.png" alt=""></div>';
     const alt = m.rol === 'kullanici'
       ? `<span>${esc(saat(m.t))}</span>${IKON.tamam}`
-      : `<span>${esc(saat(m.t))}</span><button class="arcai-kopya" type="button" title="Kopyala" aria-label="Mesajı kopyala">${IKON.kopya}</button>`;
+      : `<span>${esc(saat(m.t))}</span><button class="arcai-kopya" type="button" title="${c('Kopyala')}" aria-label="${c('Mesajı kopyala')}">${IKON.kopya}</button>`;
     el.innerHTML = `${av}<div class="arcai-kutu">${m.rol === 'kullanici' ? '<p>' + esc(m.metin).replace(/\n/g, '<br>') + '</p>' : bicimle(m.metin)}<div class="arcai-alt">${alt}</div></div>`;
     const k = el.querySelector('.arcai-kopya');
     if (k) k.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(m.metin.replace(/\*\*/g, '')); k.innerHTML = IKON.tamam; setTimeout(() => { k.innerHTML = IKON.kopya; }, 1600); }
-      catch { k.title = 'Kopyalanamadı'; }
+      catch { k.title = c('Kopyalanamadı'); }
     });
     return el;
   }
   function hizliEl() {
     const el = document.createElement('div');
     el.className = 'arcai-hizli';
-    el.innerHTML = HIZLI.map(([id, ad]) => `<button type="button" data-h="${id}">${IKON[id]}<span>${esc(ad)}</span></button>`).join('');
+    el.innerHTML = HIZLI.map(([id, ad]) => `<button type="button" data-h="${id}">${IKON[id]}<span>${esc(c(ad))}</span></button>`).join('');
     el.addEventListener('click', (e) => {
       const b = e.target.closest('button[data-h]'); if (!b) return;
       const h = HIZLI.find((x) => x[0] === b.dataset.h);
       if (!h[2]) { alan.focus(); alan.placeholder = 'Sorunu kendi cümlelerinle yaz…'; return; }
-      gonder(h[2]);
+      gonder(c(h[2]));
     });
     return el;
   }
   function asagi() { akis.scrollTop = akis.scrollHeight; }
   function ciz() {
     akis.innerHTML = '';
-    akis.appendChild(mesajEl({ rol: 'asistan', metin: KARSILAMA, t: gecmis[0]?.t || Date.now() }, false));
+    akis.appendChild(mesajEl({ rol: 'asistan', metin: c(KARSILAMA), t: gecmis[0]?.t || Date.now() }, false));
     akis.appendChild(hizliEl());
     gecmis.forEach((m) => akis.appendChild(mesajEl(m, false)));
     dcBtn.classList.toggle('vurgu', !!gecmis[gecmis.length - 1]?.discord);
@@ -287,14 +289,14 @@
     akis.appendChild(mesajEl(ben));
     const yaziyor = document.createElement('div');
     yaziyor.className = 'arcai-m';
-    yaziyor.innerHTML = '<div class="arcai-av"><img src="/arc.png" alt=""></div><div class="arcai-kutu" aria-label="ARC AI yazıyor"><span class="arcai-yaziyor"><i></i><i></i><i></i></span></div>';
+    yaziyor.innerHTML = '<div class="arcai-av"><img src="/arc.png" alt=""></div><div class="arcai-kutu" aria-label="' + c('ARC AI yazıyor') + '"><span class="arcai-yaziyor"><i></i><i></i><i></i></span></div>';
     akis.appendChild(yaziyor); asagi();
 
     let cevap, discord = false;
     try {
       const r = await fetch(ADRES, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ mesajlar: gecmis.slice(-GONDERILEN).map(({ rol, metin }) => ({ rol, metin })) }),
+        body: JSON.stringify({ mesajlar: gecmis.slice(-GONDERILEN).map(({ rol, metin }, i, l) => ({ rol, metin: i === l.length - 1 && CEVAP_DILI ? metin.slice(0, SINIR - CEVAP_DILI.length) + CEVAP_DILI : metin })) }),
       });
       const d = await r.json().catch(() => ({}));
       if (r.ok && typeof d.cevap === 'string' && d.cevap) { cevap = d.cevap; discord = !!d.discord; }
@@ -303,7 +305,7 @@
     } catch {
       [cevap, discord] = HATA.ag; gecmis.pop();
     }
-    yaziyor.remove();
+    yaziyor.remove(); cevap = c(cevap); // sunucunun cevabı sözlükte yoktur, aynen kalır
     const m = { rol: 'asistan', metin: cevap, t: Date.now(), discord };
     if (gecmis[gecmis.length - 1] === ben) { gecmis.push(m); kaydet(); }
     else { kaydet(); m.gecici = true; }

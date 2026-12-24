@@ -93,6 +93,7 @@
     return data || { ad: '', avatar_url: '', discord_id: null, sybv_rol_verildi: false };
   }
 
+  const c = (m) => window.ARC_DIL ? window.ARC_DIL.c(m) : m; // giriş kutularının içi kendiliğinden çevrilmez
   async function yukle() {
     const { data } = await sb.auth.getSession();
     if (!data.session) { try { if (ilkSekme) sessionStorage.setItem('arc_sekme', ilkSekme); } catch {} location.replace(`${KOK}giris.html`); return; }
@@ -103,10 +104,10 @@
     kullanici = data.session.user;
     p = await profilOku();
     const tiktok = TIKTOK_EPOSTA.test(kullanici.email || '');
-    $('#eposta').value = tiktok ? 'Yok (TikTok ile açıldı)' : (kullanici.email || 'Yok');
+    $('#eposta').value = tiktok ? c('Yok (TikTok ile açıldı)') : (kullanici.email || c('Yok'));
     $('#sifre-kullanici').value = tiktok ? '' : (kullanici.email || '');
     const yontemler = tiktok ? ['tiktok'] : (kullanici.app_metadata?.providers || [kullanici.app_metadata?.provider]).filter(Boolean);
-    $('#yontem').value = yontemler.map((y) => YONTEM[y] || y).join(', ') || '-';
+    $('#yontem').value = yontemler.map((y) => c(YONTEM[y] || y)).join(', ') || '-';
     if (tiktok) {
       $('#sifre-acik').textContent = 'TikTok ile açılan hesaplar şifre kullanmaz; her seferinde TikTok ile giriş yaparsın.';
       $('#sifre-alanlar').classList.add('gizli');
