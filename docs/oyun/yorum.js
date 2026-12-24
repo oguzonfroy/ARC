@@ -11,6 +11,8 @@
     cerceve = document.createElement('iframe'); cerceve.src = '/oyun/oyna/'; cerceve.title = 'Planlandığı Gibi, tarayıcı denemesi'; cerceve.allow = 'fullscreen; autoplay'; cerceve.allowFullscreen = true;
     cerceve.addEventListener('load', () => cerceve.contentWindow.focus()); kutu.replaceChildren(cerceve); kutu.scrollIntoView({ block: 'start', behavior: 'instant' });
   });
+  // ana sayfadan "Tarayıcıda oyna" ile gelen: oyun kendiliğinden açılır (telefonda açılmaz)
+  if (location.hash === '#oyna' && !matchMedia('(hover: none) and (pointer: coarse)').matches) Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]).then(() => { if (!cerceve) $('#oyun-ac').click(); });
   addEventListener('message', (e) => {
     if (e.origin !== location.origin || !cerceve || e.source !== cerceve.contentWindow || e.data?.oyun !== OYUN || e.data.ne !== 'yorum') return;
     form.scrollIntoView({ block: 'center' }); metin.focus({ preventScroll: true });

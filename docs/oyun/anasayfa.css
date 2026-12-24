@@ -1,0 +1,27 @@
+/* Ana sayfanın ilk bölümü: Planlandığı Gibi. Resim oyunun içinden gerçek bir kare. */
+.ana-oyun { position: relative; isolation: isolate; overflow: hidden; border-bottom: 1px solid var(--line-2); background: #0d0a0c; }
+.ana-oyun picture { position: absolute; inset: 0; z-index: -2; }
+.ana-oyun picture img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 100% 30%; }
+.ana-oyun::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(13 10 12 / .97) 0, rgb(13 10 12 / .93) 24%, rgb(13 10 12 / .62) 37%, rgb(13 10 12 / 0) 54%); }
+.ana-oyun .sarma { display: grid; align-content: center; justify-items: start; min-height: clamp(470px, calc(100dvh - var(--bar) - 72px), 780px); padding-block: 40px; }
+.ana-oyun h2 { margin: 18px 0 0; max-width: 8ch; font: 400 clamp(46px, 5.4vw, 86px)/1 Marcellus, "Times New Roman", serif; letter-spacing: -.02em; color: #fbf3e2; }
+.ana-oyun .lead { margin: 20px 0 28px; max-width: 34ch; color: #ece3d6; font-size: 19px; line-height: 1.5; }
+.ana-oyun .sira .btn { min-height: 52px; padding: 0 24px; font-size: 16.5px; }
+.ana-oyun .btn-ana { background: var(--violet-d); } .ana-oyun .btn-ana:hover { background: var(--violet); }
+.ana-oyun .btn-ana svg { width: 19px; height: 19px; }
+.ana-oyun .btn-ikinci { border-color: rgb(251 243 226 / .38); background: rgb(13 10 12 / .45); color: #fbf3e2; }
+.ana-oyun .alt { margin-top: 18px; max-width: 40ch; color: #c9bfb4; font-size: 14.5px; }
+.ana-oyun .lead, .ana-oyun .alt { text-wrap: balance; }
+.ana-oyun .yalniz-tel { display: none; }
+@media (hover: none) and (pointer: coarse) { .ana-oyun .yalniz-tel { display: inline; } .ana-oyun .yalniz-bil { display: none; } }
+/* dar ekran: kapılar yazının altında kalmasın diye resim üste, yazı alta */
+@media (max-width: 1100px) {
+  .ana-oyun picture { position: relative; display: block; aspect-ratio: 16 / 8; } .ana-oyun picture img { object-position: 100% 38%; }
+  .ana-oyun::before { display: none; } .ana-oyun picture::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(rgb(13 10 12 / 0), #0d0a0c); }
+  .ana-oyun .sarma { min-height: 0; padding-block: 12px 34px; } .ana-oyun h2 { max-width: none; } .ana-oyun .lead { max-width: 52ch; margin: 14px 0 22px; }
+}
+@media (max-width: 620px) {
+  .ana-oyun picture { aspect-ratio: 4 / 3; } .ana-oyun picture img { object-position: 50% 50%; }
+  .ana-oyun h2 { font-size: clamp(38px, 11.4vw, 48px); } .ana-oyun .lead { font-size: 17px; }
+  .ana-oyun .sira { width: 100%; } .ana-oyun .sira .btn { flex: 1; padding: 0 14px; white-space: nowrap; }
+}
