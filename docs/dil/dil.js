@@ -1,10 +1,10 @@
 /* ARC sitesinin dili. Türkiye'den giren Türkçe, Rusya ve Belarus'tan giren Rusça, öbür ülkelerden giren İngilizce görür; seçici her zaman üstündür.
    Ülke, cihazın saat diliminden anlaşılır: hiçbir sunucuya sorulmaz, IP adresine bakılmaz. ?dil=en ile de seçilebilir.
    Sayfalar Türkçe yazılır; öbür dillerde yazılar /dil/<dil>.js sözlüğünden değiştirilir. Sözlükte olmayan yazı Türkçe kalır.
-   Bu dosya <head> içinde, defer olmadan durmalı: yazılar öbür betiklerden önce çevrilir. data-ek: ek sözlükler (yasal, oyun). */
+   Bu dosya <head> içinde, defer olmadan durmalı: yazılar öbür betiklerden önce çevrilir. data-ek: ek sözlük (yasal). */
 (() => {
   'use strict';
-  const SURUM = 'ff07664bb4', DILLER = { tr: ['TR', 'tr-TR'], en: ['EN', 'en-GB'], ru: ['RU', 'ru-RU'] }, SAKLI = 'arc_dil';
+  const SURUM = '3cac569915', DILLER = { tr: ['TR', 'tr-TR'], en: ['EN', 'en-GB'], ru: ['RU', 'ru-RU'] }, SAKLI = 'arc_dil';
   const kok = document.documentElement, ek = (document.currentScript.dataset.ek || '').split(' ').filter(Boolean), gecerli = (k) => Object.hasOwn(DILLER, k || '');
   const sakla = (k) => { try { localStorage.setItem(SAKLI, k); } catch {} };
   const RUSCA = /^(Europe\/(Moscow|Kaliningrad|Samara|Saratov|Ulyanovsk|Volgograd|Astrakhan|Kirov|Minsk)|Asia\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Khandyga|Vladivostok|Ust-Nera|Magadan|Sakhalin|Srednekolymsk|Kamchatka|Anadyr))$/;
@@ -79,11 +79,9 @@
   const hazir = (f) => { if (document.readyState !== 'loading') f(); else document.addEventListener('readystatechange', f, { once: true }); }; // defer betiklerinden önce
   if (kod === 'tr') { hazir(secici); return; }
   for (const d of ['', ...ek]) document.write(`<script src="/dil/${kod}${d && '-' + d}.js?v=${SURUM}"><\/script>`);
-  // tabelalar tuvale çizilir
-  if (ek.includes('oyun')) for (const a of ['fillText', 'strokeText', 'measureText']) { const P = CanvasRenderingContext2D.prototype, e = P[a]; P[a] = function (m, ...k) { return e.call(this, c(m), ...k); }; }
   kok.style.visibility = 'hidden'; const goster = () => { kok.style.visibility = ''; }; setTimeout(goster, 4000);
-  // üstünde Türkçe tabela olan oyun kareleri: poster.jpg -> poster-en.jpg
-  const resimler = () => { for (const e of document.querySelectorAll('img, source')) for (const n of ['srcset', 'src']) { const v = e.getAttribute(n), y = v && v.replace(/(\/oyun\/(?:vitrin-\w+|poster|oyna\/kapak))\.(webp|jpg)/g, `$1-${kod}.$2`); if (y !== v) e.setAttribute(n, y); } };
+  // oyunun Türkçe kareleri ve filmi: poster.jpg -> poster-en.jpg, tanitim.mp4 -> tanitim-en.mp4
+  const resimler = () => { for (const e of document.querySelectorAll('img, source, video')) for (const n of ['srcset', 'src']) { const v = e.getAttribute(n), y = v && v.replace(/(\/oyun\/(?:vitrin-\w+|poster|tanitim))\.(webp|jpg|mp4)/g, `$1-${kod}.$2`); if (y !== v) e.setAttribute(n, y); } };
   let basladi = false, secildi = false;
   const basla = () => { if (basladi) return; basladi = true; try { resimler(); gez(kok); izle(); if (document.querySelector('.dil-sec')) { secildi = true; secici(); } } finally { goster(); } };
   // Sayfa sonundaki büyük betikler inerken yazılar beklemesin: ilk betiğe gelince üstündeki her şey hazırdır

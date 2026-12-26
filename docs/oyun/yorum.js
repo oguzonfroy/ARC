@@ -1,22 +1,15 @@
-/* /oyun/ sayfası: oyunu isteyince açar, yorumları gösterir ve gönderir. */
+/* /oyun/ sayfası: tanıtım filmini açar, yorumları gösterir ve gönderir. */
 (() => {
   'use strict';
   const $ = (s) => document.querySelector(s), OYUN = 'planlandigi-gibi';
   const SB = 'https://vzibpccxwknhakzgmxfy.supabase.co', ANAHTAR = 'sb_publishable_jGZPav4_4lXkdlf7ZRFnoA_19FXcP_p'; // genel anahtar; yetki sunucudaki işlevlerde
   const yap = (ad, sinif, metin) => { const e = document.createElement(ad); if (sinif) e.className = sinif; if (metin !== undefined) e.textContent = metin; return e; };
 
-  /* ---- oyun: 20 MB'lık klasör yalnız düğmeye basınca inmeye başlar ---- */
-  const kutu = $('#oyun-kutu'), form = $('#yorum-form'), metin = $('#yorum-metin'); let cerceve = null;
-  $('#oyun-ac').addEventListener('click', () => {
-    cerceve = document.createElement('iframe'); cerceve.src = '/oyun/oyna/'; cerceve.title = 'Planlandığı Gibi, tarayıcı denemesi'; cerceve.allow = 'fullscreen; autoplay'; cerceve.allowFullscreen = true;
-    cerceve.addEventListener('load', () => cerceve.contentWindow.focus()); kutu.replaceChildren(cerceve); kutu.scrollIntoView({ block: 'start', behavior: 'instant' });
-  });
-  // ana sayfadan "Tarayıcıda oyna" ile gelen: oyun kendiliğinden açılır (telefonda açılmaz)
-  if (location.hash === '#oyna' && !matchMedia('(hover: none) and (pointer: coarse)').matches) Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]).then(() => { if (!cerceve) $('#oyun-ac').click(); });
-  addEventListener('message', (e) => {
-    if (e.origin !== location.origin || !cerceve || e.source !== cerceve.contentWindow || e.data?.oyun !== OYUN || e.data.ne !== 'yorum') return;
-    form.scrollIntoView({ block: 'center' }); metin.focus({ preventScroll: true });
-  });
+  /* ---- film: yalnız düğmeye basınca inmeye başlar ---- */
+  const form = $('#yorum-form'), metin = $('#yorum-metin'), film = $('#film video');
+  film.controls = false; // kapak dururken çubuk görünmesin
+  $('#film-ac').addEventListener('click', () => { film.controls = true; film.play().catch(() => {}); film.focus(); });
+  film.addEventListener('play', () => $('#film-ac').remove(), { once: true });
   const kopya = $('#oyun-kopya'); kopya.addEventListener('click', async () => { try { await navigator.clipboard.writeText('https://arcappss.com.tr/oyun/'); kopya.textContent = 'Kopyalandı'; } catch { kopya.textContent = 'arcappss.com.tr/oyun'; } });
 
   /* ---- sunucu: üye değilse genel anahtar, üyeyse hesabın kendi oturumu ---- */
