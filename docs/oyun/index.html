@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="/arc-design.css">
 <link rel="stylesheet" href="/vitrin.css?v=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&text=As%20Planned&display=swap">
-<link rel="stylesheet" href="/oyun/magaza.css?v=053a8f0c22"><link rel="stylesheet" href="/oyun/sayfa.css?v=8435607d06">
+<link rel="stylesheet" href="/oyun/magaza.css?v=053a8f0c22"><link rel="stylesheet" href="/oyun/sayfa.css?v=793d104872">
 </head>
 <body>
 <a class="atla" href="#icerik">İçeriğe geç</a>
@@ -46,7 +46,9 @@
   <div class="oyun-indir"><a class="btn magaza-btn" href="https://apps.microsoft.com/detail/9N66TZ8JCBMP" rel="noopener" data-magaza><svg viewBox="0 0 23 23" aria-hidden="true"><path fill="#f25022" d="M0 0h11v11H0z"/><path fill="#7fba00" d="M12 0h11v11H12z"/><path fill="#00a4ef" d="M0 12h11v11H0z"/><path fill="#ffb900" d="M12 12h11v11H12z"/></svg><span><small translate="no">Microsoft Store</small><b>Şimdi ücretsiz indir</b></span></a><p class="not" id="indir-not">İnen küçük dosyayı aç, oyunu Microsoft Store kurar. <a class="bag" href="https://apps.microsoft.com/detail/9N66TZ8JCBMP" rel="noopener">Store sayfasını aç</a></p></div>
   <div class="oyun-telefon" id="oyun-telefon"><p><b>Oyun Windows bilgisayarda çalışıyor.</b> Bağlantıyı kopyala, bilgisayarında aç.</p><button class="btn btn-ana" id="oyun-kopya" type="button">Bağlantıyı kopyala</button></div>
   <ul class="oyun-bilgi"><li>Windows 10 ve 11</li><li>3 bölüm, 25’ten fazla son</li><li>İngilizce seslendirme</li><li>Türkçe, İngilizce ve Rusça menü ve altyazı</li></ul></div>
-<div class="oyun-kutu" id="film"><video src="/oyun/tanitim.mp4" width="1920" height="1080" preload="none" controls playsinline aria-label="As Planned tanıtım filmi"></video><button class="oyun-ac" id="film-ac" type="button"><img src="/oyun/poster.jpg" alt="" width="1600" height="900" fetchpriority="high"><span class="btn btn-ana"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Tanıtım filmini izle</span></button></div>
+<div class="oyun-kutu" id="film"><video src="/oyun/fragman-2k.mp4" width="2560" height="1440" preload="none" controls playsinline aria-label="As Planned tanıtım filmi"></video><button class="oyun-ac" id="film-ac" type="button"><img src="/oyun/fragman-2k.webp" alt="" width="1920" height="1080" fetchpriority="high"><span class="btn btn-ana"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Tanıtım filmini izle</span><small class="film-not">Küfür içerir, 2 dakika</small></button></div>
+<script>/* Yeni filmin altyazısı Türkçe: öbür dillerde kendi altyazılı filmi ve kapağı kalır. */
+(() => { const k = window.ARC_DIL?.kod; if (!k || k === 'tr') return; const f = document.getElementById('film'), v = f.querySelector('video'); v.width = 1920; v.height = 1080; v.src = `/oyun/tanitim-${k}.mp4`; f.querySelector('img').src = `/oyun/poster-${k}.jpg`; f.querySelector('.film-not').remove(); })();</script>
 </section>
 <section class="bolum" id="yorumlar" style="margin-top:44px"><h2>Nasıl buldun?</h2><p class="lead">Neresi güldürdü, neresi sıktı, nerede takıldın? Oyun hâlâ yapılıyor, yazdıkların işe yarar.</p>
 <div class="yorum-izgara">
