@@ -81,7 +81,8 @@
   for (const d of ['', ...ek]) document.write(`<script src="/dil/${kod}${d && '-' + d}.js?v=${SURUM}"><\/script>`);
   kok.style.visibility = 'hidden'; const goster = () => { kok.style.visibility = ''; }; setTimeout(goster, 4000);
   // oyunun Türkçe kareleri ve filmi: poster.jpg -> poster-en.jpg, tanitim.mp4 -> tanitim-en.mp4
-  const resimler = () => { for (const e of document.querySelectorAll('img, source, video')) for (const n of ['srcset', 'src']) { const v = e.getAttribute(n), y = v && v.replace(/(\/oyun\/(?:vitrin-\w+|poster|tanitim))\.(webp|jpg|mp4)/g, `$1-${kod}.$2`); if (y !== v) e.setAttribute(n, y); } };
+  const resimler = () => { for (const e of document.querySelectorAll('img, source, video')) for (const n of ['srcset', 'src']) { const v = e.getAttribute(n), y = v && v.replace(/(\/oyun\/(?:vitrin-\w+|poster|tanitim))\.(webp|jpg|mp4)/g, `$1-${kod}.$2`); if (y !== v) e.setAttribute(n, y); }
+    for (const e of document.querySelectorAll('video[poster*="/arc-ets2-poster-v4."]')) e.poster = `/arc-ets2-poster-v4-${kod}.jpg`; }; // Auto Drive tanıtım kapağı
   let basladi = false, secildi = false;
   const basla = () => { if (basladi) return; basladi = true; try { resimler(); gez(kok); izle(); if (document.querySelector('.dil-sec')) { secildi = true; secici(); } } finally { goster(); } };
   // Sayfa sonundaki büyük betikler inerken yazılar beklemesin: ilk betiğe gelince üstündeki her şey hazırdır
